@@ -45,6 +45,7 @@ export const messages = {
   solo: "Bonjour, je suis intéressé(e) par Alfa ERP Solo. Pouvez-vous m'envoyer les détails ?",
   enterprise: "Bonjour, je suis intéressé(e) par Alfa ERP Entreprise (plusieurs postes). Pouvez-vous me rappeler ?",
   install: "Bonjour, j'ai besoin d'aide pour installer Alfa ERP.",
+  sendLink: "Bonjour, pouvez-vous m'envoyer le lien de téléchargement d'Alfa ERP pour l'installer sur mon PC ?",
   einvoice: "Bonjour, prévenez-moi quand la facture électronique El Fatoora sera disponible dans Alfa ERP.",
 };
 

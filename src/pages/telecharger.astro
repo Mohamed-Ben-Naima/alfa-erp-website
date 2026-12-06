@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { release, whatsappLink, messages, contact } from '../config';
+const size = release.sizeLabel ? ` (${release.sizeLabel})` : '';
 ---
 <Base
   title="Télécharger Alfa ERP pour Windows"
@@ -13,19 +14,29 @@ import { release, whatsappLink, messages, contact } from '../config';
   <Nav />
   <main id="contenu">
     <section class="start">
-      <div class="wrap start-inner" data-auto={release.downloadUrl}>
+      <!-- Without JavaScript this neutral version stays and the button works. The script swaps in the
+           data-win text (download starts on its own) or the data-other text (not a Windows PC). -->
+      <div class="wrap start-inner" data-dl={release.downloadUrl} data-other-wa={whatsappLink(messages.sendLink)}>
         <div class="rule" aria-hidden="true"></div>
-        <h1>Votre téléchargement va démarrer</h1>
-        <p class="lead">
-          Alfa ERP {release.version}, pour {release.requirements}{release.sizeLabel ? ` (${release.sizeLabel})` : ''}.
-          S'il ne démarre pas tout seul, utilisez le bouton.
+        <h1
+          data-win="Votre téléchargement démarre"
+          data-other="Alfa ERP s'installe sur un PC Windows"
+        >Télécharger Alfa ERP pour Windows</h1>
+        <p
+          class="lead"
+          data-win={`Le fichier AlfaErp-Setup.exe${size} arrive dans vos téléchargements. Rien ne se passe ? Utilisez le bouton.`}
+          data-other={`Alfa ERP fonctionne sur ${release.requirements}. Ouvrez cette page sur votre ordinateur pour l'installer, ou écrivez-nous sur WhatsApp : on vous envoie le lien.`}
+        >
+          Alfa ERP {release.version}, pour {release.requirements}{size}. Gratuit, avec un mode démo.
         </p>
         <div class="ctas">
-          <a class="btn btn-primary btn-lg" href={release.downloadUrl} download>
-            <Icon name="download" size={20} /> Télécharger Alfa ERP {release.version}
+          <a class="btn btn-primary btn-lg" href={release.downloadUrl} download data-dl-btn>
+            <Icon name="download" size={20} />
+            <span data-win="Relancer le téléchargement" data-other={`Télécharger quand même${size}`}>Télécharger Alfa ERP {release.version}</span>
           </a>
-          <a class="btn btn-wa btn-lg" href={whatsappLink(messages.install)} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={20} class="wa-dot" /> Besoin d'aide ? WhatsApp
+          <a class="btn btn-wa btn-lg" href={whatsappLink(messages.install)} target="_blank" rel="noopener" data-dl-wa>
+            <Icon name="whatsapp" size={20} class="wa-dot" />
+            <span data-other="Recevoir le lien sur WhatsApp">Besoin d'aide ? WhatsApp</span>
           </a>
         </div>
       </div>
@@ -103,12 +114,31 @@ import { release, whatsappLink, messages, contact } from '../config';
 </Base>
 
 <script>
-  const el = document.querySelector<HTMLElement>('[data-auto]');
-  const url = el?.dataset.auto;
-  // Start the download once, a moment after the page shows. Skip if coming back via history.
-  if (url && !sessionStorage.getItem('alfa-dl-started')) {
-    try { sessionStorage.setItem('alfa-dl-started', '1'); } catch {}
-    setTimeout(() => { window.location.href = url; }, 1200);
+  import { isWindowsDesktop } from '../lib/platform';
+
+  const box = document.querySelector<HTMLElement>('[data-dl]');
+  const url = box?.dataset.dl;
+  if (box && url) {
+    const win = isWindowsDesktop(navigator as Navigator & { userAgentData?: { platform?: string } });
+    const variant = win ? 'win' : 'other';
+    box.querySelectorAll<HTMLElement>('[data-win], [data-other]').forEach((el) => {
+      const text = el.dataset[variant];
+      if (text) el.textContent = text;
+    });
+
+    if (!win) {
+      // Not a Windows PC: never push a Windows installer. WhatsApp becomes the main action.
+      box.classList.add('is-other');
+      box.querySelector('[data-dl-btn]')?.classList.replace('btn-primary', 'btn-ghost');
+      const wa = box.querySelector<HTMLAnchorElement>('[data-dl-wa]');
+      if (wa && box.dataset.otherWa) wa.href = box.dataset.otherWa;
+    } else {
+      // Start the download once per tab, a moment after the page shows; coming back through
+      // history does not start it again. The button always works, as a retry.
+      let started = false;
+      try { started = sessionStorage.getItem('alfa-dl-started') === '1'; sessionStorage.setItem('alfa-dl-started', '1'); } catch {}
+      if (!started) setTimeout(() => { window.location.href = url; }, 1200);
+    }
   }
 </script>
 
@@ -118,6 +148,7 @@ import { release, whatsappLink, messages, contact } from '../config';
   h1 { font-size: var(--t-2xl); line-height: 1.05; letter-spacing: -0.022em; }
   .lead { font-size: var(--t-lg); color: var(--ink-2); max-width: 56ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .is-other [data-dl-btn] { order: 2; }
   .guide h2 { margin-bottom: 28px; }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 0; }
   .steps > li {
