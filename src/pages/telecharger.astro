@@ -1,10 +1,17 @@
 ---
+import { createHash } from 'node:crypto';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { release, whatsappLink, messages, contact } from '../config';
+import { isWindowsDesktop } from '../lib/platform';
 const size = release.sizeLabel ? ` (${release.sizeLabel})` : '';
+// Runs before the hero is drawn so the right variant shows at first paint (no layout shift).
+// Built from the tested isWindowsDesktop() so the page and the tests share one rule.
+const osScript = `document.documentElement.dataset.os=(${isWindowsDesktop.toString()})(navigator)?'win':'other';`;
+// Astro hashes bundled scripts only: allow this inline one in the page's CSP explicitly.
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(osScript).digest('base64')}`);
 ---
 <Base
   title="Télécharger Alfa ERP pour Windows"
@@ -13,30 +20,34 @@ const size = release.sizeLabel ? ` (${release.sizeLabel})` : '';
 >
   <Nav />
   <main id="contenu">
+    <script is:inline set:html={osScript} />
     <section class="start">
-      <!-- Without JavaScript this neutral version stays and the button works. The script swaps in the
-           data-win text (download starts on its own) or the data-other text (not a Windows PC). -->
-      <div class="wrap start-inner" data-dl={release.downloadUrl} data-other-wa={whatsappLink(messages.sendLink)}>
+      <!-- Three variants, chosen by html[data-os]: none (no JavaScript, neutral text, the button works),
+           "win" (the download starts on its own) and "other" (not a Windows PC: no download). -->
+      <div class="wrap start-inner" data-dl={release.downloadUrl}>
         <div class="rule" aria-hidden="true"></div>
-        <h1
-          data-win="Votre téléchargement démarre"
-          data-other="Alfa ERP s'installe sur un PC Windows"
-        >Télécharger Alfa ERP pour Windows</h1>
-        <p
-          class="lead"
-          data-win={`Le fichier AlfaErp-Setup.exe${size} arrive dans vos téléchargements. Rien ne se passe ? Utilisez le bouton.`}
-          data-other={`Alfa ERP fonctionne sur ${release.requirements}. Ouvrez cette page sur votre ordinateur pour l'installer, ou écrivez-nous sur WhatsApp : on vous envoie le lien.`}
-        >
-          Alfa ERP {release.version}, pour {release.requirements}{size}. Gratuit, avec un mode démo.
+        <h1>
+          <span class="v-any">Télécharger Alfa ERP pour Windows</span>
+          <span class="v-win">Votre téléchargement démarre</span>
+          <span class="v-other">Alfa ERP s'installe sur un PC Windows</span>
+        </h1>
+        <p class="lead">
+          <span class="v-any">Alfa ERP {release.version}, pour {release.requirements}{size}. Gratuit, avec un mode démo.</span>
+          <span class="v-win">Le fichier AlfaErp-Setup.exe{size} arrive dans vos téléchargements. Rien ne se passe ? Utilisez le bouton.</span>
+          <span class="v-other">Alfa ERP fonctionne sur {release.requirements}. Ouvrez cette page sur votre ordinateur pour l'installer, ou écrivez-nous sur WhatsApp : on vous envoie le lien.</span>
         </p>
         <div class="ctas">
-          <a class="btn btn-primary btn-lg" href={release.downloadUrl} download data-dl-btn>
+          <a class="btn btn-primary btn-lg dl-btn" href={release.downloadUrl} download>
             <Icon name="download" size={20} />
-            <span data-win="Relancer le téléchargement" data-other={`Télécharger quand même${size}`}>Télécharger Alfa ERP {release.version}</span>
+            <span class="v-any">Télécharger Alfa ERP {release.version}</span>
+            <span class="v-win">Relancer le téléchargement</span>
+            <span class="v-other">Télécharger quand même{size}</span>
           </a>
-          <a class="btn btn-wa btn-lg" href={whatsappLink(messages.install)} target="_blank" rel="noopener" data-dl-wa>
-            <Icon name="whatsapp" size={20} class="wa-dot" />
-            <span data-other="Recevoir le lien sur WhatsApp">Besoin d'aide ? WhatsApp</span>
+          <a class="btn btn-wa btn-lg v-not-other" href={whatsappLink(messages.install)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} class="wa-dot" /> Besoin d'aide ? WhatsApp
+          </a>
+          <a class="btn btn-wa btn-lg v-other" href={whatsappLink(messages.sendLink)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} class="wa-dot" /> Recevoir le lien sur WhatsApp
           </a>
         </div>
       </div>
@@ -119,31 +130,14 @@ const size = release.sizeLabel ? ` (${release.sizeLabel})` : '';
 </Base>
 
 <script>
-  import { isWindowsDesktop } from '../lib/platform';
-
-  const box = document.querySelector<HTMLElement>('[data-dl]');
-  const url = box?.dataset.dl;
-  if (box && url) {
-    const win = isWindowsDesktop(navigator as Navigator & { userAgentData?: { platform?: string } });
-    const variant = win ? 'win' : 'other';
-    box.querySelectorAll<HTMLElement>('[data-win], [data-other]').forEach((el) => {
-      const text = el.dataset[variant];
-      if (text) el.textContent = text;
-    });
-
-    if (!win) {
-      // Not a Windows PC: never push a Windows installer. WhatsApp becomes the main action.
-      box.classList.add('is-other');
-      box.querySelector('[data-dl-btn]')?.classList.replace('btn-primary', 'btn-ghost');
-      const wa = box.querySelector<HTMLAnchorElement>('[data-dl-wa]');
-      if (wa && box.dataset.otherWa) wa.href = box.dataset.otherWa;
-    } else {
-      // Start the download once per tab, a moment after the page shows; coming back through
-      // history does not start it again. The button always works, as a retry.
-      let started = false;
-      try { started = sessionStorage.getItem('alfa-dl-started') === '1'; sessionStorage.setItem('alfa-dl-started', '1'); } catch {}
-      if (!started) setTimeout(() => { window.location.href = url; }, 1200);
-    }
+  // Only a Windows PC gets the installer on its own (html[data-os] is set by the inline script).
+  // Once per tab, a moment after the page shows; coming back through history does not start it
+  // again. The button always works, as a retry.
+  const url = document.querySelector<HTMLElement>('[data-dl]')?.dataset.dl;
+  if (url && document.documentElement.dataset.os === 'win') {
+    let started = false;
+    try { started = sessionStorage.getItem('alfa-dl-started') === '1'; sessionStorage.setItem('alfa-dl-started', '1'); } catch {}
+    if (!started) setTimeout(() => { window.location.href = url; }, 1200);
   }
 </script>
 
@@ -153,7 +147,17 @@ const size = release.sizeLabel ? ` (${release.sizeLabel})` : '';
   h1 { font-size: var(--t-2xl); line-height: 1.05; letter-spacing: -0.022em; }
   .lead { font-size: var(--t-lg); color: var(--ink-2); max-width: 56ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .is-other [data-dl-btn] { order: 2; }
+  /* Variants (see the hero): only one text shows, chosen before first paint. */
+  .v-win, .v-other { display: none; }
+  :global(html[data-os='win']) .v-any, :global(html[data-os='other']) .v-any { display: none; }
+  :global(html[data-os='win']) .v-win, :global(html[data-os='other']) .v-other { display: inline; }
+  :global(html[data-os='other']) .ctas .v-other { display: inline-flex; }
+  :global(html[data-os='other']) .v-not-other { display: none; }
+  /* Not a Windows PC: WhatsApp comes first, the download becomes a secondary button. */
+  :global(html[data-os='other']) .dl-btn {
+    order: 2; background: transparent; color: var(--ink); border-color: var(--line-strong);
+  }
+  :global(html[data-os='other']) .dl-btn:hover { background: transparent; color: var(--violet-deep); border-color: var(--violet); }
   .guide h2 { margin-bottom: 28px; }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 0; }
   .steps > li {
