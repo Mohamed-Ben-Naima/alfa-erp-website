@@ -12,6 +12,9 @@ export const site = {
   locality: 'Mahdia',
   region: 'Gouvernorat de Mahdia',
   country: 'TN',
+  // Google Search Console, "Balise HTML" method: paste only the content="..." value. Empty = no tag.
+  // No script, no cookie: the legal page stays accurate.
+  googleVerification: '',
 };
 
 export const release = {
