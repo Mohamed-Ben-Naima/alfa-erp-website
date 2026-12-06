@@ -48,8 +48,7 @@ import Icon from './Icon.astro';
       <aside class="results" aria-live="polite">
         <dl class="totals">
           <div><dt>Total HT</dt><dd class="figures" data-out="net"></dd></div>
-          <div data-vat-rows></div>
-          <div class="gross"><dt>Total TTC</dt><dd class="figures" data-out="gross"></dd></div>
+          <div class="gross" data-gross><dt>Total TTC</dt><dd class="figures" data-out="gross"></dd></div>
           <div class="rs"><dt>Retenue à la source 1,5 %</dt><dd class="figures" data-out="wh"></dd></div>
           <div class="pay"><dt>Net à payer</dt><dd class="figures"><span data-out="payable"></span> <small>TND</small></dd></div>
         </dl>
@@ -102,7 +101,8 @@ import Icon from './Icon.astro';
     const list = root.querySelector<HTMLOListElement>('[data-lines]')!;
     const wh = root.querySelector<HTMLInputElement>('[data-wh]')!;
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
-    const vatRows = root.querySelector<HTMLElement>('[data-vat-rows]')!;
+    const totals = root.querySelector<HTMLDListElement>('.totals')!;
+    const grossRow = root.querySelector<HTMLElement>('[data-gross]')!;
     const entry = root.querySelector<HTMLElement>('[data-entry]')!;
     const hint = root.querySelector<HTMLElement>('[data-hint]')!;
 
@@ -174,14 +174,19 @@ import Icon from './Icon.astro';
       out('wh').textContent = t.withholding ? `−${formatTnd(t.withholding)}` : '0,000';
       out('payable').textContent = formatTnd(t.payable);
 
-      vatRows.replaceChildren(
-        ...t.vatByRate.filter((v) => v.rate > 0).map((v) => {
-          const d = document.createElement('div');
-          d.className = 'trow';
-          d.innerHTML = `<dt>TVA ${v.rate} %</dt><dd class="figures">${formatTnd(v.amount)}</dd>`;
-          return d;
-        }),
-      );
+      // VAT rows must be direct children of the <dl> (one div per dt/dd group) to stay valid HTML.
+      totals.querySelectorAll('[data-vat-row]').forEach((r) => r.remove());
+      for (const v of t.vatByRate.filter((v) => v.rate > 0)) {
+        const d = document.createElement('div');
+        d.dataset.vatRow = '';
+        const dt = document.createElement('dt');
+        dt.textContent = `TVA ${v.rate} %`;
+        const dd = document.createElement('dd');
+        dd.className = 'figures';
+        dd.textContent = formatTnd(v.amount);
+        d.append(dt, dd);
+        totals.insertBefore(d, grossRow);
+      }
 
       if (!wh.checked) hint.textContent = 'Cochez « Simuler la retenue » pour voir le net à payer après retenue.';
       else if (t.withholding) hint.textContent = 'Simulation : le TTC atteint 1 000 DT, la retenue de 1,5 % s\'applique.';
@@ -246,9 +251,7 @@ import Icon from './Icon.astro';
 
   .results { background: var(--ink); color: #f3eff8; border-radius: var(--radius-m); padding: 22px; display: grid; gap: 14px; position: sticky; top: 88px; }
   .totals { margin: 0; display: grid; gap: 6px; }
-  .totals > div:not([data-vat-rows]), .totals :global(.trow) { display: flex; justify-content: space-between; gap: 12px; }
-  [data-vat-rows] { display: grid; gap: 6px; }
-  [data-vat-rows]:empty { display: none; }
+  .totals > :global(div) { display: flex; justify-content: space-between; gap: 12px; }
   .totals dt { color: #cfc6dc; }
   .totals dd { margin: 0; }
   .gross { padding-top: 6px; border-top: 1px solid rgba(255,255,255,.18); }
