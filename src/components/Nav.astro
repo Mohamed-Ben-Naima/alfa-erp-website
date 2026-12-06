@@ -24,8 +24,37 @@ const links = [
       <Icon name="download" size={18} />
       Télécharger
     </a>
+    <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-menu">
+      <Icon name="menu" size={22} />
+      Menu
+    </button>
   </div>
 </header>
+
+<!-- Small screens: the section links live in a modal panel (native dialog: Escape, inert page, focus kept inside) -->
+<dialog class="menu" id="nav-menu" data-menu aria-label="Menu">
+  <div class="menu-head">
+    <span class="menu-title" aria-hidden="true">Menu</span>
+    <form method="dialog">
+      <button type="submit" class="menu-close" aria-label="Fermer le menu"><Icon name="close" size={22} /></button>
+    </form>
+  </div>
+  <nav aria-label="Navigation principale (mobile)">
+    <ul class="menu-links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="menu-actions">
+    <a class="btn btn-primary" href="/telecharger" data-download>
+      <Icon name="windows" size={18} />
+      Télécharger
+    </a>
+    <a class="btn btn-wa" href={whatsappLink(messages.general)} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={18} class="wa-dot" />
+      WhatsApp
+    </a>
+  </div>
+</dialog>
 
 <!-- Mobile: the two actions stay within thumb reach -->
 <div class="mobile-bar" aria-label="Actions rapides">
@@ -52,23 +81,59 @@ const links = [
   .nav-inner { display: flex; align-items: center; gap: 24px; height: 68px; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.2rem/1 var(--display); letter-spacing: -0.02em; }
   .logo img { width: 34px; height: auto; }
-  nav { margin-left: auto; }
-  ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  nav a {
+  .nav-inner nav { margin-left: auto; }
+  .nav-inner ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-inner nav a {
     display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none;
     font-size: var(--t-sm); color: var(--ink-2);
   }
-  nav a:hover { background: var(--tint); color: var(--ink); }
+  .nav-inner nav a:hover { background: var(--tint); color: var(--ink); }
   .nav-cta { min-height: 42px; padding: 9px 16px; }
+
+  .menu-btn {
+    display: none; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px;
+    border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink);
+    font: 500 var(--t-sm)/1 var(--body); cursor: pointer;
+  }
+  .menu-btn:hover { background: var(--tint); }
+
+  .menu {
+    margin: 0 0 0 auto; width: min(360px, calc(100vw - 40px)); max-width: none; height: 100dvh; max-height: none;
+    padding: 18px var(--gutter) max(18px, env(safe-area-inset-bottom)); border: 0;
+    background: var(--surface); color: var(--ink); box-shadow: -20px 0 60px rgba(20, 14, 28, .25);
+    flex-direction: column; gap: 20px;
+  }
+  .menu[open] { display: flex; animation: slide .18s ease-out; }
+  .menu::backdrop { background: rgba(20, 14, 28, .5); }
+  @keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .menu-head { display: flex; align-items: center; justify-content: space-between; }
+  .menu-title { font: 700 1.2rem/1 var(--display); letter-spacing: -0.02em; }
+  .menu form { margin: 0; }
+  .menu-close {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--paper); color: var(--ink);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .menu-close:hover { background: var(--tint); }
+  .menu-links { list-style: none; margin: 0; padding: 0; display: grid; }
+  .menu-links a {
+    display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none;
+    font: 550 var(--t-lg)/1.2 var(--display); color: var(--ink);
+  }
+  .menu-links a:hover { color: var(--violet-deep); }
+  .menu-actions { margin-top: auto; display: grid; gap: 10px; }
+  .menu-actions .btn { min-height: 48px; }
+  @media (prefers-reduced-motion: reduce) { .menu[open] { animation: none; } }
 
   .mobile-bar { display: none; }
 
   @media (max-width: 900px) {
-    nav { display: none; }
+    .nav-inner nav { display: none; }
     .nav-cta { margin-left: auto; }
+    .menu-btn { display: inline-flex; }
   }
   @media (max-width: 640px) {
     .nav-cta { display: none; }
+    .menu-btn { margin-left: auto; }
     .mobile-bar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
@@ -90,4 +155,39 @@ const links = [
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu: native modal dialog. Focus goes to the first link and back to the button on close,
+  // unless the visitor picked a link (focus then follows the navigation).
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (menu && openBtn && typeof menu.showModal === 'function') {
+    let followedLink = false;
+    openBtn.addEventListener('click', () => {
+      followedLink = false;
+      menu.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('lb-open');
+      menu.querySelector<HTMLAnchorElement>('.menu-links a')?.focus();
+    });
+    menu.addEventListener('click', (e) => {
+      if (e.target === menu) { menu.close(); return; } // backdrop
+      if ((e.target as Element).closest('a')) { followedLink = true; menu.close(); }
+    });
+    // Keep Tab and Shift+Tab cycling inside the panel instead of reaching the browser chrome.
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const items = [...menu.querySelectorAll<HTMLElement>('a[href], button')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    menu.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('lb-open');
+      if (!followedLink) openBtn.focus();
+    });
+    // Widening the window past the breakpoint hides the button: close the panel with it.
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches && menu.open) menu.close(); });
+  }
 </script>
