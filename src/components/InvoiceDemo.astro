@@ -236,7 +236,12 @@ import Icon from './Icon.astro';
   }
   :global(.demo .line input) { font-family: var(--figures); text-align: right; }
   :global(.demo .line select:focus), :global(.demo .line input:focus) { outline: 2px solid var(--app-blue); outline-offset: 0; border-color: var(--app-blue); }
-  :global(.demo .line .lbl) { display: none; }
+  /* Visually hidden on wide screens (the column header shows instead), but kept in the
+     accessibility tree so qty, price and VAT controls always have a name. Same as .sr-only. */
+  :global(.demo .line .lbl) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
   :global(.demo .f-total) { text-align: right; font-size: var(--t-sm); }
   :global(.demo .remove) {
     width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; color: var(--muted);
@@ -291,7 +296,10 @@ import Icon from './Icon.astro';
     :global(.demo .f-vat) { grid-area: v; }
     :global(.demo .f-total) { grid-area: t; text-align: left; font-weight: 600; align-self: center; }
     :global(.demo .remove) { grid-area: r; justify-self: end; }
-    :global(.demo .line .lbl) { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    :global(.demo .line .lbl) {
+      position: static; width: auto; height: auto; margin: 0 0 2px; overflow: visible; clip: auto; white-space: normal;
+      display: block; font-size: 11px; color: var(--muted);
+    }
     .editor-body { padding: 14px; }
   }
 </style>
