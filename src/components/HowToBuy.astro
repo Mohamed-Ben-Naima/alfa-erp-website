@@ -1,13 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { whatsappLink, messages } from '../config';
-// The purchase process validated by the company (2026-12-07). Says what the buyer gets, not through which channel.
+// The purchase process validated by the company (2026-12-07): what the buyer gets at each step, not through which channel.
+// What is included and the guarantee sit with the prices (Pricing.astro), so nothing is said twice.
 const steps = [
-  { title: 'Essayez', text: 'Gratuit, complet, sans limite de durée.' },
-  { title: 'Choisissez', text: "Solo : un poste. Entreprise : jusqu'à 5 postes." },
-  { title: 'Payez une fois', text: 'Espèces ou virement. Facture remise.' },
-  { title: 'Recevez votre clé', text: 'Dès le paiement reçu. Activation sans internet, votre essai est conservé.' },
-  { title: 'Démarrez', text: 'Solo installé sous 48 h, Entreprise sur site. Articles, clients, fournisseurs et stock de départ saisis avec vous.' },
+  { title: 'Essayez', text: 'Gratuit, complet, sans limite de durée.', info: true },
+  { title: 'Choisissez', text: "Solo pour un poste. Entreprise jusqu'à 5 postes." },
+  { title: 'Payez une fois', text: 'En espèces ou par virement. Facture remise.' },
+  { title: 'Recevez votre clé', text: "Dès le paiement reçu. Elle s'active sans internet, et votre essai est conservé." },
+  { title: 'Démarrez', text: 'Solo installé sous 48 h, Entreprise sur site. Articles, clients, fournisseurs et stock saisis avec vous.' },
 ];
 ---
 <section class="section buy" id="acheter" aria-labelledby="buy-title">
@@ -24,28 +25,10 @@ const steps = [
           <span class="n figures" aria-hidden="true">{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
+          {s.info && <button type="button" class="info-link" data-demo-info><Icon name="info" size={16} />Comment marche l'essai ?</button>}
         </li>
       ))}
     </ol>
-
-    <div class="after">
-      <div class="included">
-        <h3>Inclus</h3>
-        <ul>
-          <li><Icon name="check" size={18} />Support gratuit 12 mois, réponse le jour ouvré même</li>
-          <li><Icon name="check" size={18} />Toutes les mises à jour</li>
-          <li><Icon name="check" size={18} />Vos données restent chez vous</li>
-        </ul>
-        <p class="extra">Hors formule : sur devis.</p>
-      </div>
-      <div class="promise">
-        <Icon name="shield" size={22} />
-        <div>
-          <h3>Notre engagement</h3>
-          <p>Vous testez tout avant de payer. Un défaut ? On le corrige gratuitement.</p>
-        </div>
-      </div>
-    </div>
 
     <div class="buy-ctas">
       <a class="btn btn-primary" href={whatsappLink(messages.buy)} target="_blank" rel="noopener">
@@ -76,19 +59,7 @@ const steps = [
   .buy-steps li:nth-child(4) .n { background: var(--violet-deep); }
   .buy-steps h3 { font-size: var(--t-md); }
   .buy-steps p { color: var(--ink-2); font-size: var(--t-sm); }
-
-  .after { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
-  .included, .promise { padding: 22px 24px; border-radius: var(--radius-l); }
-  .included { background: var(--surface); border: 1px solid var(--line-strong); display: grid; gap: 12px; align-content: start; }
-  .included h3, .promise h3 { font-size: var(--t-md); }
-  .included ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--t-sm); }
-  .included li { display: flex; gap: 10px; align-items: flex-start; }
-  .included li :global(svg) { color: var(--ok); flex: none; margin-top: 2px; }
-  .extra { color: var(--muted); font-size: var(--t-xs); }
-  .promise { display: flex; gap: 14px; align-items: flex-start; background: var(--ink); color: #f3eff8; }
-  .promise :global(svg) { color: #c9a7ef; flex: none; margin-top: 2px; }
-  .promise h3 { color: #fff; }
-  .promise p { margin-top: 6px; font-size: var(--t-sm); color: #ddd4e8; }
+  .buy-steps .info-link { justify-self: start; text-align: left; }
 
   .buy-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
@@ -96,8 +67,7 @@ const steps = [
   @media (max-width: 760px) {
     .buy-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .buy-steps li { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 14px 16px; }
-    .buy-steps li .n { grid-row: span 2; }
-    .after { grid-template-columns: minmax(0, 1fr); }
+    .buy-steps li .n { grid-row: span 3; }
     .buy-ctas .btn { flex: 1 1 100%; justify-content: center; }
   }
 </style>

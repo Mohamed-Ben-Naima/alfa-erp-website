@@ -1,5 +1,5 @@
 ---
-import { faqs } from '../lib/faqs';
+import { faqGroups } from '../lib/faqs';
 ---
 <section class="section faq" id="questions" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
@@ -8,12 +8,19 @@ import { faqs } from '../lib/faqs';
       <h2 id="faq-title">Questions fréquentes</h2>
       <p>Une autre question ? Écrivez-nous sur WhatsApp.</p>
     </div>
-    <div class="list">
-      {faqs.map((f) => (
-        <details>
-          <summary>{f.q}</summary>
-          <div class="answer"><p set:html={f.a} /></div>
-        </details>
+    <div class="groups">
+      {faqGroups.map((g) => (
+        <div class="group">
+          <h3 class="group-title">{g.title}</h3>
+          <div class="list">
+            {g.items.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <div class="answer"><p set:html={f.a} /></div>
+              </details>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </div>
@@ -21,6 +28,8 @@ import { faqs } from '../lib/faqs';
 
 <style>
   .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .groups { display: grid; gap: 28px; }
+  .group-title { font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--violet-deep); margin-bottom: 4px; }
   .list { border-top: 1px solid var(--line-strong); }
   details { border-bottom: 1px solid var(--line-strong); }
   summary {

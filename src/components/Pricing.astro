@@ -8,7 +8,7 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
     <div class="section-head">
       <div class="rule" aria-hidden="true"></div>
       <h2 id="pricing-title">Payez une fois. Utilisez à vie.</h2>
-      <p>Mises à jour incluses. Essai gratuit avant d'acheter. Autres prestations sur devis.</p>
+      <p>Une licence à vie, le service compris. Autres prestations sur devis.</p>
     </div>
 
     <div class="plans">
@@ -22,31 +22,36 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
             {p.price !== null ? (
               <><span class="amount figures">{fmt(p.price)}</span> <span class="cur">DT</span><span class="note">{p.priceNote}</span></>
             ) : (
-              <><span class="amount quote">Sur devis</span><span class="note">selon le nombre de postes, sur WhatsApp</span></>
+              <><span class="amount quote">Sur devis</span><span class="note">selon le nombre de postes</span></>
             )}
           </p>
-          <ul>
-            {p.features.map((f) => <li><Icon name="check" size={18} />{f}</li>)}
-          </ul>
+          <div class="group">
+            <h4 class="group-label">Le logiciel</h4>
+            <ul>{p.software.map((f) => <li><Icon name="check" size={18} />{f}</li>)}</ul>
+          </div>
+          <div class="group">
+            <h4 class="group-label">Le service inclus</h4>
+            <ul>{p.service.map((f) => <li><Icon name="check" size={18} />{f}</li>)}</ul>
+          </div>
           <div class="plan-ctas">
             <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-ghost']} href={whatsappLink(messages[p.message], p.contact === 'ceo' ? contact.ceo.whatsapp : contact.whatsapp)} target="_blank" rel="noopener">
               <Icon name="whatsapp" size={18} />
               {p.price !== null ? `Acheter ${p.name}` : 'Demander un devis'}
             </a>
-            <p class="cta-note">
-              {p.contact === 'ceo'
-                ? `Sur WhatsApp, avec ${contact.ceo.name}, ${contact.ceo.role}.`
-                : 'Sur WhatsApp. Clé envoyée dès réception du paiement.'}
-            </p>
+            <p class="cta-note">{p.ctaNote}</p>
           </div>
         </article>
       ))}
     </div>
 
-    <p class="trial">
-      <Icon name="download" size={18} />
-      <span>Pas encore sûr ? <a href="/telecharger" data-download>Téléchargez l'essai gratuit</a>. Paiement unique, en espèces ou par virement : <a href="#acheter">comment acheter</a>.</span>
-    </p>
+    <div class="assure">
+      <p class="assure-title"><Icon name="shield" size={20} />Notre engagement</p>
+      <ul>
+        <li>Vous testez tout avant de payer, sans limite de durée.</li>
+        <li>Un défaut dans le logiciel ? On le corrige gratuitement.</li>
+        <li>Un seul paiement, en espèces ou par virement.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -64,13 +69,25 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
   .amount.quote { font-size: 2rem; }
   .cur { font: 600 var(--t-lg)/1 var(--display); }
   .note { flex-basis: 100%; color: var(--muted); font-size: var(--t-xs); }
+  .group { display: grid; gap: 10px; }
+  .group + .group { padding-top: 14px; border-top: 1px dashed var(--line); }
+  .group-label { font-size: var(--t-xs); font-weight: 600; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: var(--t-sm); }
   li { display: flex; gap: 10px; align-items: flex-start; }
   li :global(svg) { color: var(--ok); flex: none; margin-top: 2px; }
   .plan-ctas { display: grid; gap: 8px; margin-top: 6px; }
   .cta-note { color: var(--muted); font-size: var(--t-xs); text-align: center; }
-  .trial { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--ink-2); font-size: var(--t-sm); }
-  .trial :global(svg) { color: var(--violet-deep); flex: none; }
-  .trial a { color: var(--violet-deep); font-weight: 600; text-underline-offset: 3px; }
-  @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+  .assure {
+    display: grid; gap: 12px; max-width: 920px; margin-top: 20px;
+    padding: 18px 24px; border-radius: var(--radius-l); background: var(--ink); color: #ddd4e8; font-size: var(--t-sm);
+  }
+  .assure-title { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; }
+  .assure-title :global(svg) { color: #c9a7ef; flex: none; }
+  .assure ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
+  .assure li { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+  .assure li::before { content: '✓'; content: '✓' / ''; color: #8fd9a8; margin-right: 8px; font-weight: 700; }
+  @media (max-width: 760px) {
+    .plans { grid-template-columns: minmax(0, 1fr); }
+    .assure ul { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
