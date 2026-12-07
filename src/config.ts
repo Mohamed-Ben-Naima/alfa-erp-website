@@ -57,7 +57,7 @@ export const messages = {
   general: "Bonjour, je souhaite en savoir plus sur Alfa ERP pour mon entreprise.",
   demo: "Bonjour, j'aimerais une démonstration d'Alfa ERP.",
   solo: "Bonjour, je souhaite acheter Alfa ERP Solo. Comment se passe le paiement ?",
-  enterprise: "Bonjour M. Helali, je souhaite acheter Alfa ERP Entreprise pour plusieurs postes. Pouvez-vous me rappeler ?",
+  enterprise: "Bonjour M. Helali, je souhaite acheter Alfa ERP Entreprise (jusqu'à 5 postes). Pouvez-vous me rappeler ?",
   buy: "Bonjour, je souhaite acheter Alfa ERP. Quelle formule me conseillez-vous ?",
   install: "Bonjour, j'ai besoin d'aide pour installer Alfa ERP.",
   sendLink: "Bonjour, pouvez-vous m'envoyer le lien de téléchargement d'Alfa ERP pour l'installer sur mon PC ?",
@@ -106,11 +106,11 @@ export const plans = [
   {
     id: 'entreprise',
     name: 'Entreprise',
-    tagline: 'Pour une équipe : plusieurs postes, un serveur, des droits par métier.',
+    tagline: "Pour une équipe : jusqu'à 5 postes, un serveur, des droits par métier.",
     price: 2400 as number | null,
     priceNote: 'licence à vie, mises à jour incluses, HT',
     features: [
-      'Tout Solo, en réseau sur plusieurs postes',
+      "Tout Solo, en réseau jusqu'à 5 postes",
       'Serveur PostgreSQL dans vos locaux',
       'Rôles : caissier, magasinier, comptable…',
       'Droits par module et séparation des tâches',
