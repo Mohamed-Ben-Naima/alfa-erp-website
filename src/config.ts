@@ -14,7 +14,7 @@ export const site = {
   country: 'TN',
   // Google Search Console, "Balise HTML" method: paste only the content="..." value. Empty = no tag.
   // No script, no cookie: the legal page stays accurate.
-  googleVerification: '',
+  googleVerification: '3HUIRaVNcGl_Ixhz166m8dyjsZDvLQlQ4A8IWDLIKC4',
 };
 
 export const release = {
