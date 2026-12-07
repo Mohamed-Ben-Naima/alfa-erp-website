@@ -35,7 +35,7 @@ export const contact = {
   phoneDisplay: '+216 25 577 542',
   phoneHref: '+21625577542',
   email: '', // TODO: public contact e-mail (hidden on the site while empty)
-  hours: '', // TODO: support hours, e.g. 'Du lundi au samedi, 8 h – 18 h' (hidden while empty)
+  hours: 'Du lundi au vendredi, 9 h – 17 h',
 };
 
 export function whatsappLink(message: string): string {
@@ -92,8 +92,8 @@ export const plans = [
     id: 'entreprise',
     name: 'Entreprise',
     tagline: 'Pour une équipe : plusieurs postes, un serveur, des droits par métier.',
-    price: null as number | null, // « Sur devis » until a figure is set
-    priceNote: 'licence à vie, selon le nombre de postes, HT',
+    price: 2400 as number | null,
+    priceNote: 'licence à vie, mises à jour incluses, HT',
     features: [
       'Tout Solo, en réseau sur plusieurs postes',
       'Serveur PostgreSQL dans vos locaux',

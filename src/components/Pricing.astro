@@ -31,7 +31,7 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
           <div class="plan-ctas">
             <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-ghost']} href={whatsappLink(messages[p.message])} target="_blank" rel="noopener">
               <Icon name="whatsapp" size={18} />
-              {p.id === 'solo' ? 'Acheter Solo' : 'Demander un devis'}
+              {p.price !== null ? `Acheter ${p.name}` : 'Demander un devis'}
             </a>
           </div>
         </article>
