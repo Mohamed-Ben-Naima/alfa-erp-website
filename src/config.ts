@@ -34,21 +34,31 @@ export const contact = {
   whatsapp: '21625577542',
   phoneDisplay: '+216 25 577 542',
   phoneHref: '+21625577542',
-  // Second line, shown in the footer and the structured data: Ferid HELALI, CEO.
-  ceo: { name: 'Ferid HELALI', role: 'CEO', phoneDisplay: '+216 22 457 916', phoneHref: '+21622457916' },
+  // Second line: Ferid HELALI, CEO. The Entreprise purchase button opens WhatsApp with him.
+  ceo: { name: 'Ferid HELALI', role: 'CEO', whatsapp: '21622457916', phoneDisplay: '+216 22 457 916', phoneHref: '+21622457916' },
   email: '', // TODO: public contact e-mail (hidden on the site while empty)
   hours: 'Du lundi au vendredi, 9 h – 17 h',
 };
 
-export function whatsappLink(message: string): string {
-  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message: string, number: string = contact.whatsapp): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
+// What the company commits to after a purchase (decided 2026-12-07). No support amounts on the site.
+export const service = {
+  payment: 'espèces ou virement',
+  install: 'Installation à distance sous 48 h',
+  support: 'Support gratuit 12 mois sur WhatsApp',
+  response: 'réponse le jour ouvré même',
+  setup: 'articles, clients, fournisseurs et inventaire de départ',
+};
 
 export const messages = {
   general: "Bonjour, je souhaite en savoir plus sur Alfa ERP pour mon entreprise.",
   demo: "Bonjour, j'aimerais une démonstration d'Alfa ERP.",
-  solo: "Bonjour, je suis intéressé(e) par Alfa ERP Solo. Pouvez-vous m'envoyer les détails ?",
-  enterprise: "Bonjour, je suis intéressé(e) par Alfa ERP Entreprise (plusieurs postes). Pouvez-vous me rappeler ?",
+  solo: "Bonjour, je souhaite acheter Alfa ERP Solo. Comment se passe le paiement ?",
+  enterprise: "Bonjour M. Helali, je souhaite acheter Alfa ERP Entreprise pour plusieurs postes. Pouvez-vous me rappeler ?",
+  buy: "Bonjour, je souhaite acheter Alfa ERP. Quelle formule me conseillez-vous ?",
   install: "Bonjour, j'ai besoin d'aide pour installer Alfa ERP.",
   sendLink: "Bonjour, pouvez-vous m'envoyer le lien de téléchargement d'Alfa ERP pour l'installer sur mon PC ?",
   einvoice: "Bonjour, prévenez-moi quand la facture électronique El Fatoora sera disponible dans Alfa ERP.",
@@ -85,10 +95,13 @@ export const plans = [
       'Comptabilité complète et déclaration de TVA',
       'Plusieurs sociétés sur le même PC',
       'Sauvegardes signées et vérifiables',
-      'Installation et prise en main à distance',
+      'Installation à distance sous 48 h',
+      'Saisie de départ avec vous : articles, clients, fournisseurs, inventaire',
+      'Support gratuit 12 mois sur WhatsApp',
       'Toutes les mises à jour incluses',
     ],
     message: 'solo' as const,
+    contact: 'team' as 'team' | 'ceo',
   },
   {
     id: 'entreprise',
@@ -102,9 +115,12 @@ export const plans = [
       'Rôles : caissier, magasinier, comptable…',
       'Droits par module et séparation des tâches',
       'Installation sur site et formation',
+      'Saisie de départ avec vous : articles, clients, fournisseurs, inventaire',
+      'Support gratuit 12 mois sur WhatsApp',
       'Toutes les mises à jour incluses',
     ],
     message: 'enterprise' as const,
+    contact: 'ceo' as 'team' | 'ceo',
     featured: true,
   },
 ];

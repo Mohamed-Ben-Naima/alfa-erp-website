@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+import { whatsappLink, messages, service } from '../config';
+// The purchase process as validated by the company (2026-12-07). Keep it in step with the WhatsApp /acheter reply.
+const steps = [
+  {
+    title: 'Essayez gratuitement',
+    text: "Tout le logiciel en mode démo, avec une société d'exemple. Vous payez seulement quand il vous convient.",
+  },
+  {
+    title: 'Choisissez votre formule',
+    text: 'Solo pour un poste, Entreprise pour plusieurs postes en réseau. Un doute ? On vous conseille sur WhatsApp.',
+  },
+  {
+    title: 'Payez une seule fois',
+    text: `En ${service.payment}. Votre facture vous est remise.`,
+  },
+  {
+    title: 'Recevez votre clé',
+    text: "Sur WhatsApp, dès réception du paiement. Activez-la dans « À propos », sans internet : ce que vous avez saisi en démo est conservé.",
+  },
+  {
+    title: 'On vous installe et on vous suit',
+    text: `${service.install} (sur site pour Entreprise). Nous saisissons avec vous vos ${service.setup}.`,
+  },
+];
+---
+<section class="section buy" id="acheter" aria-labelledby="buy-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="buy-title">Comment acheter</h2>
+      <p>Cinq étapes, et vous savez toujours ce qui vient ensuite.</p>
+    </div>
+
+    <ol class="buy-steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="n figures" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="after">
+      <div class="included">
+        <h3>Inclus dans votre licence</h3>
+        <ul>
+          <li><Icon name="check" size={18} />{service.support}, {service.response}</li>
+          <li><Icon name="check" size={18} />Toutes les mises à jour</li>
+          <li><Icon name="check" size={18} />Activation hors ligne, données chez vous</li>
+        </ul>
+        <p class="extra">Toute demande hors formule peut faire l'objet d'un devis séparé.</p>
+      </div>
+      <div class="promise">
+        <Icon name="shield" size={22} />
+        <div>
+          <h3>Notre engagement</h3>
+          <p>Vous essayez tout avant de payer. Après l'achat, un défaut constaté dans le logiciel est corrigé gratuitement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="buy-ctas">
+      <a class="btn btn-primary" href={whatsappLink(messages.buy)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} />
+        Acheter sur WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="/telecharger" data-download>
+        <Icon name="download" size={18} />
+        Essayer d'abord, gratuitement
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .buy-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
+  }
+  .buy-steps li {
+    display: grid; gap: 10px; align-content: start; padding: 22px 20px;
+    border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line-strong);
+  }
+  .n {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--ink); color: #fff; font-weight: 600;
+  }
+  .buy-steps li:nth-child(4) .n { background: var(--violet-deep); }
+  .buy-steps h3 { font-size: var(--t-md); }
+  .buy-steps p { color: var(--ink-2); font-size: var(--t-sm); }
+
+  .after { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .included, .promise { padding: 22px 24px; border-radius: var(--radius-l); }
+  .included { background: var(--surface); border: 1px solid var(--line-strong); display: grid; gap: 12px; align-content: start; }
+  .included h3, .promise h3 { font-size: var(--t-md); }
+  .included ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--t-sm); }
+  .included li { display: flex; gap: 10px; align-items: flex-start; }
+  .included li :global(svg) { color: var(--ok); flex: none; margin-top: 2px; }
+  .extra { color: var(--muted); font-size: var(--t-xs); }
+  .promise { display: flex; gap: 14px; align-items: flex-start; background: var(--ink); color: #f3eff8; }
+  .promise :global(svg) { color: #c9a7ef; flex: none; margin-top: 2px; }
+  .promise h3 { color: #fff; }
+  .promise p { margin-top: 6px; font-size: var(--t-sm); color: #ddd4e8; }
+
+  .buy-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+  @media (max-width: 1080px) { .buy-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .buy-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .buy-steps li { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 14px 16px; }
+    .buy-steps li .n { grid-row: span 2; }
+    .after { grid-template-columns: minmax(0, 1fr); }
+    .buy-ctas .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>

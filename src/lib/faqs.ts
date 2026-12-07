@@ -30,8 +30,12 @@ export const faqs: { q: string; a: string }[] = [
     a: "Il est conçu pour : TVA à 19, 13 et 7 %, TVA sur les encaissements, matricule fiscal sur les factures, plan comptable tunisien et dinar à trois décimales. Ces paramètres restent modifiables. Comme pour tout logiciel, faites valider vos réglages par votre expert-comptable.",
   },
   {
-    q: 'Je travaille sur Excel ou un autre logiciel. Puis-je reprendre mes données ?',
-    a: "Envoyez-nous un exemple de vos fichiers actuels (clients, articles, fournisseurs) sur WhatsApp. Nous regardons avec vous comment les reprendre dans Alfa ERP à l'installation.",
+    q: 'Et le timbre fiscal et la retenue à la source ?',
+    a: "Le timbre fiscal (1 DT) et la retenue à la source (1,5 %) sont déjà paramétrés dans Alfa ERP. Leur calcul automatique sur la facture arrive dans une prochaine mise à jour, gratuite pour tous les clients.",
+  },
+  {
+    q: 'Je travaille sur Excel ou un autre logiciel. Comment démarrer avec mes données ?',
+    a: "À l'installation, nous saisissons avec vous vos articles, vos clients et vos fournisseurs, ainsi que votre inventaire de départ. Vous démarrez avec un dossier propre et vérifié.",
   },
   {
     q: 'Puis-je gérer plusieurs sociétés ?',
@@ -42,7 +46,19 @@ export const faqs: { q: string; a: string }[] = [
     a: "Alfa ERP crée des sauvegardes signées, puis les vérifie en relisant la copie. Gardez-en une copie sur une clé USB ou un disque externe. Pour restaurer sur un autre PC, contactez-nous : la signature est liée au poste par défaut et se configure pour plusieurs postes.",
   },
   {
-    q: 'Comment se passent la formation et le support ?',
-    a: "Par WhatsApp et par téléphone, avec l'équipe qui développe le logiciel. Nous installons Alfa ERP et vous formons, à distance ou sur place, et nous vous aidons à reprendre vos données. Les autres prestations sont sur devis.",
+    q: 'Et si je change de PC ?',
+    a: 'Changement de PC sans racheter : on vous aide à transférer vos données.',
+  },
+  {
+    q: "Comment se passent l'installation et le support ?",
+    a: "Solo s'installe à distance sous 48 h, Entreprise sur site, avec une formation. Nous saisissons avec vous vos articles, clients, fournisseurs et votre inventaire de départ. Ensuite, le support est gratuit pendant 12 mois sur WhatsApp, avec une réponse le jour ouvré même, par l'équipe qui développe le logiciel. Toute demande hors formule peut faire l'objet d'un devis séparé.",
+  },
+  {
+    q: 'Comment acheter Alfa ERP ?',
+    a: "Essayez-le d'abord gratuitement en mode démo, puis choisissez Solo ou Entreprise. Le paiement est unique, en espèces ou par virement, et votre facture vous est remise. Dès réception du paiement, vous recevez votre clé de licence sur WhatsApp. Vous l'activez dans « À propos », sans internet, et ce que vous avez saisi en démo est conservé. <a href=\"/#acheter\">Voir les étapes</a>.",
+  },
+  {
+    q: 'Quelle garantie avez-vous ?',
+    a: "Vous essayez tout le logiciel avant de payer, en mode démo, sans limite de durée. Après l'achat, un défaut constaté dans le logiciel est corrigé gratuitement, et les mises à jour sont incluses.",
   },
 ];

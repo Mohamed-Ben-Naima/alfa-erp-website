@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { plans, whatsappLink, messages } from '../config';
+import { plans, whatsappLink, messages, contact } from '../config';
 const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
 ---
 <section class="section pricing" id="tarifs" aria-labelledby="pricing-title">
@@ -29,10 +29,15 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
             {p.features.map((f) => <li><Icon name="check" size={18} />{f}</li>)}
           </ul>
           <div class="plan-ctas">
-            <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-ghost']} href={whatsappLink(messages[p.message])} target="_blank" rel="noopener">
+            <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-ghost']} href={whatsappLink(messages[p.message], p.contact === 'ceo' ? contact.ceo.whatsapp : contact.whatsapp)} target="_blank" rel="noopener">
               <Icon name="whatsapp" size={18} />
               {p.price !== null ? `Acheter ${p.name}` : 'Demander un devis'}
             </a>
+            <p class="cta-note">
+              {p.contact === 'ceo'
+                ? `Sur WhatsApp, avec ${contact.ceo.name}, ${contact.ceo.role}.`
+                : 'Sur WhatsApp. Clé envoyée dès réception du paiement.'}
+            </p>
           </div>
         </article>
       ))}
@@ -40,7 +45,7 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
 
     <p class="trial">
       <Icon name="download" size={18} />
-      <span>Pas encore sûr ? <a href="/telecharger" data-download>Téléchargez l'essai gratuit</a>.</span>
+      <span>Pas encore sûr ? <a href="/telecharger" data-download>Téléchargez l'essai gratuit</a>. Paiement unique, en espèces ou par virement : <a href="#acheter">comment acheter</a>.</span>
     </p>
   </div>
 </section>
@@ -62,7 +67,8 @@ const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: var(--t-sm); }
   li { display: flex; gap: 10px; align-items: flex-start; }
   li :global(svg) { color: var(--ok); flex: none; margin-top: 2px; }
-  .plan-ctas { display: grid; margin-top: 6px; }
+  .plan-ctas { display: grid; gap: 8px; margin-top: 6px; }
+  .cta-note { color: var(--muted); font-size: var(--t-xs); text-align: center; }
   .trial { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--ink-2); font-size: var(--t-sm); }
   .trial :global(svg) { color: var(--violet-deep); flex: none; }
   .trial a { color: var(--violet-deep); font-weight: 600; text-underline-offset: 3px; }
