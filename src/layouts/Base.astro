@@ -32,7 +32,10 @@ const orgLd = {
   telephone: contact.phoneHref,
   url: base,
   logo: `${base}/brand/icon-512.png`,
-  contactPoint: [{ '@type': 'ContactPoint', telephone: contact.phoneHref, contactType: 'sales', areaServed: 'TN', availableLanguage: ['French'] }],
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: contact.phoneHref, contactType: 'sales', areaServed: 'TN', availableLanguage: ['French'] },
+    { '@type': 'ContactPoint', telephone: contact.ceo.phoneHref, contactType: 'sales', name: `${contact.ceo.name}, ${contact.ceo.role}`, areaServed: 'TN', availableLanguage: ['French'] },
+  ],
   founder: team.map((p) => ({ '@type': 'Person', name: p.name })),
 };
 const softwareLd = {

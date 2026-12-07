@@ -34,6 +34,8 @@ export const contact = {
   whatsapp: '21625577542',
   phoneDisplay: '+216 25 577 542',
   phoneHref: '+21625577542',
+  // Second line, shown in the footer and the structured data: Ferid HELALI, CEO.
+  ceo: { name: 'Ferid HELALI', role: 'CEO', phoneDisplay: '+216 22 457 916', phoneHref: '+21622457916' },
   email: '', // TODO: public contact e-mail (hidden on the site while empty)
   hours: 'Du lundi au vendredi, 9 h – 17 h',
 };
@@ -110,7 +112,7 @@ export const plans = [
 export const team = [
   {
     name: 'Ferid HELALI',
-    role: "Auteur d'Alfa ERP", // TODO: Ferid's title, in his words
+    role: "CEO d'Alfa Computers & Consulting",
     line: '', // TODO: one sentence in Ferid's own words (hidden while empty)
     photo: '/team/ferid.webp', // TODO: add the photo (square, ≥ 400 px); a monogram shows until then
     linkedin: '', // optional

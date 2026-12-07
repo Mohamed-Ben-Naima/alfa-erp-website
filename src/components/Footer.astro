@@ -31,6 +31,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={whatsappLink(messages.general)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />WhatsApp</a></li>
         <li><a href={`tel:${contact.phoneHref}`}><Icon name="phone" size={18} />{contact.phoneDisplay}</a></li>
+        <li><a href={`tel:${contact.ceo.phoneHref}`}><Icon name="phone" size={18} /><span>{contact.ceo.phoneDisplay} <span class="who">({contact.ceo.name}, {contact.ceo.role})</span></span></a></li>
         {contact.email && <li><a href={`mailto:${contact.email}`}><Icon name="mail" size={18} />{contact.email}</a></li>}
         <li class="plain"><Icon name="pin" size={18} />{site.city}</li>
       </ul>
@@ -79,6 +80,7 @@ const year = new Date().getFullYear();
   li a, li.plain { display: inline-flex; gap: 8px; align-items: center; color: var(--ink-2); text-decoration: none; }
   li a:hover { color: var(--violet-deep); text-decoration: underline; text-underline-offset: 3px; }
   li :global(svg) { color: var(--muted); }
+  .who { color: var(--muted); }
   .hours { margin-top: 10px; color: var(--muted); font-size: var(--t-xs); }
   .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-xs); }
   @media (max-width: 760px) {
