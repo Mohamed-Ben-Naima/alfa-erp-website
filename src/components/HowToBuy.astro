@@ -1,28 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import { whatsappLink, messages, service } from '../config';
-// The purchase process as validated by the company (2026-12-07). Keep it in step with the WhatsApp /acheter reply.
+import { whatsappLink, messages } from '../config';
+// The purchase process validated by the company (2026-12-07). Says what the buyer gets, not through which channel.
 const steps = [
-  {
-    title: 'Essayez gratuitement',
-    text: "Tout le logiciel en mode démo, avec une société d'exemple. Vous payez seulement quand il vous convient.",
-  },
-  {
-    title: 'Choisissez votre formule',
-    text: "Solo pour un poste, Entreprise jusqu'à 5 postes en réseau. Un doute ? On vous conseille sur WhatsApp.",
-  },
-  {
-    title: 'Payez une seule fois',
-    text: `En ${service.payment}. Votre facture vous est remise.`,
-  },
-  {
-    title: 'Recevez votre clé',
-    text: "Sur WhatsApp, dès réception du paiement. Activez-la dans « À propos », sans internet : ce que vous avez saisi en démo est conservé.",
-  },
-  {
-    title: 'On vous installe et on vous suit',
-    text: `${service.install} (sur site pour Entreprise). Nous saisissons avec vous vos ${service.setup}.`,
-  },
+  { title: 'Essayez', text: 'Gratuit, complet, sans limite de durée.' },
+  { title: 'Choisissez', text: "Solo : un poste. Entreprise : jusqu'à 5 postes." },
+  { title: 'Payez une fois', text: 'Espèces ou virement. Facture remise.' },
+  { title: 'Recevez votre clé', text: 'Dès le paiement reçu. Activation sans internet, votre essai est conservé.' },
+  { title: 'Démarrez', text: 'Solo installé sous 48 h, Entreprise sur site. Articles, clients, fournisseurs et stock de départ saisis avec vous.' },
 ];
 ---
 <section class="section buy" id="acheter" aria-labelledby="buy-title">
@@ -30,7 +15,7 @@ const steps = [
     <div class="section-head">
       <div class="rule" aria-hidden="true"></div>
       <h2 id="buy-title">Comment acheter</h2>
-      <p>Cinq étapes, et vous savez toujours ce qui vient ensuite.</p>
+      <p>Du premier essai à votre première facture.</p>
     </div>
 
     <ol class="buy-steps">
@@ -45,19 +30,19 @@ const steps = [
 
     <div class="after">
       <div class="included">
-        <h3>Inclus dans votre licence</h3>
+        <h3>Inclus</h3>
         <ul>
-          <li><Icon name="check" size={18} />{service.support}, {service.response}</li>
+          <li><Icon name="check" size={18} />Support gratuit 12 mois, réponse le jour ouvré même</li>
           <li><Icon name="check" size={18} />Toutes les mises à jour</li>
-          <li><Icon name="check" size={18} />Activation hors ligne, données chez vous</li>
+          <li><Icon name="check" size={18} />Vos données restent chez vous</li>
         </ul>
-        <p class="extra">Toute demande hors formule peut faire l'objet d'un devis séparé.</p>
+        <p class="extra">Hors formule : sur devis.</p>
       </div>
       <div class="promise">
         <Icon name="shield" size={22} />
         <div>
           <h3>Notre engagement</h3>
-          <p>Vous essayez tout avant de payer. Après l'achat, un défaut constaté dans le logiciel est corrigé gratuitement.</p>
+          <p>Vous testez tout avant de payer. Un défaut ? On le corrige gratuitement.</p>
         </div>
       </div>
     </div>
@@ -65,11 +50,11 @@ const steps = [
     <div class="buy-ctas">
       <a class="btn btn-primary" href={whatsappLink(messages.buy)} target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} />
-        Acheter sur WhatsApp
+        Acheter Alfa ERP
       </a>
       <a class="btn btn-ghost" href="/telecharger" data-download>
         <Icon name="download" size={18} />
-        Essayer d'abord, gratuitement
+        Essayer gratuitement
       </a>
     </div>
   </div>

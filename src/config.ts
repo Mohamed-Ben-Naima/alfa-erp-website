@@ -44,15 +44,6 @@ export function whatsappLink(message: string, number: string = contact.whatsapp)
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-// What the company commits to after a purchase (decided 2026-12-07). No support amounts on the site.
-export const service = {
-  payment: 'espèces ou virement',
-  install: 'Installation à distance sous 48 h',
-  support: 'Support gratuit 12 mois sur WhatsApp',
-  response: 'réponse le jour ouvré même',
-  setup: 'articles, clients, fournisseurs et inventaire de départ',
-};
-
 export const messages = {
   general: "Bonjour, je souhaite en savoir plus sur Alfa ERP pour mon entreprise.",
   demo: "Bonjour, j'aimerais une démonstration d'Alfa ERP.",
