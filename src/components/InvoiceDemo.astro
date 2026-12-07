@@ -53,6 +53,7 @@ import Icon from './Icon.astro';
           <div class="pay"><dt>Net à payer</dt><dd class="figures"><span data-out="payable"></span> <small>TND</small></dd></div>
         </dl>
         <p class="hint" data-hint></p>
+        <a class="tool-link" href="/outils/calcul-retenue-a-la-source">Calculateur de retenue à la source, gratuit<span aria-hidden="true"> →</span></a>
 
       </aside>
     </div>
@@ -277,6 +278,8 @@ import Icon from './Icon.astro';
   :global(.demo .entry .acc) { display: inline-block; min-width: 92px; color: var(--violet-deep); font-size: var(--t-xs); }
   .entry-note { margin-top: 10px; font-size: var(--t-xs); color: var(--muted); }
 
+  .tool-link { display: inline-block; color: #d9c2f5; font-weight: 600; font-size: var(--t-sm); text-underline-offset: 3px; }
+  .tool-link:hover { color: #fff; }
   .demo-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 20px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-m); }
   .demo-cta p { font-family: var(--display); font-size: var(--t-lg); font-weight: 550; max-width: 44ch; }
 

@@ -12,6 +12,7 @@ const tabs = [
       'Avoirs liés à la facture d\'origine',
     ],
     img: 'facture',
+    more: { href: '/logiciel-facturation-tunisie', label: 'Tout sur la facturation' },
     alt: 'Écran Factures clients d\'Alfa ERP avec la facture FA2026-0009 ouverte',
   },
   {
@@ -25,6 +26,7 @@ const tabs = [
       'Inventaire avec écarts calculés',
     ],
     img: 'etat-stock',
+    more: { href: '/logiciel-gestion-stock-tunisie', label: 'Tout sur la gestion de stock' },
     alt: 'Écran État de stock d\'Alfa ERP avec quantités, coût moyen et valeur par article',
   },
   {
@@ -51,6 +53,7 @@ const tabs = [
       'Modèles d\'impression à vos couleurs',
     ],
     img: 'declaration-tva',
+    more: { href: '/logiciel-comptabilite-tunisie', label: 'Tout sur la comptabilité' },
     alt: 'Écran Déclaration de TVA d\'Alfa ERP : TVA collectée, déductible et crédit à reporter',
   },
   {
@@ -96,6 +99,7 @@ const tabs = [
             <h3>{t.title}</h3>
             <p>{t.text}</p>
             <ul>{t.points.map((p) => <li>{p}</li>)}</ul>
+            {t.more && <a class="more" href={t.more.href}>{t.more.label}<span aria-hidden="true"> →</span></a>}
           </div>
           <figure class="window">
             <a href={`/shots/${t.img}.webp`} data-zoom data-caption={t.title} aria-label={`Agrandir : ${t.alt}`}>
@@ -165,6 +169,8 @@ const tabs = [
   .panel-copy p { color: var(--ink-2); }
   .panel-copy ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: var(--t-sm); }
   .panel-copy li { padding-left: 22px; position: relative; }
+  .panel-copy .more { justify-self: start; margin-top: 4px; color: var(--violet-deep); font-weight: 600; font-size: var(--t-sm); text-underline-offset: 3px; }
+  .panel-copy .more:hover { color: var(--magenta); }
   .panel-copy li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--brand-gradient); }
   figure { margin: 0; }
   figure a { display: block; cursor: zoom-in; }

@@ -25,7 +25,26 @@ const year = new Date().getFullYear();
     <div class="brand">
       <img src="/brand/alfa-computers-logo.png" alt="Alfa Computers" width="400" height="107" loading="lazy" />
       <p>Alfa ERP est conçu et développé à Mahdia, en Tunisie, par {site.publisher}.</p>
+      <a class="team-link" href="/#equipe">L'équipe derrière Alfa ERP<span aria-hidden="true"> →</span></a>
     </div>
+    <nav aria-labelledby="foot-product">
+      <h2 class="h" id="foot-product">Le logiciel</h2>
+      <ul>
+        <li><a href="/logiciel-facturation-tunisie">Logiciel de facturation</a></li>
+        <li><a href="/logiciel-gestion-stock-tunisie">Gestion de stock</a></li>
+        <li><a href="/logiciel-comptabilite-tunisie">Comptabilité</a></li>
+        <li><a href="/#tarifs">Tarifs</a></li>
+        <li><a href="/#questions">Questions fréquentes</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="foot-free">
+      <h2 class="h" id="foot-free">Gratuit</h2>
+      <ul>
+        <li><a href="/telecharger">Télécharger l'essai <span class="tag">{release.sizeLabel}</span></a></li>
+        <li><a href="/#essayer">Facture de démo en ligne</a></li>
+        <li><a href="/outils/calcul-retenue-a-la-source">Calcul de la retenue à la source</a></li>
+      </ul>
+    </nav>
     <div>
       <h2 class="h">Contact</h2>
       <ul>
@@ -37,23 +56,10 @@ const year = new Date().getFullYear();
       </ul>
       {contact.hours && <p class="hours">{contact.hours}</p>}
     </div>
-    <div>
-      <h2 class="h">Alfa ERP</h2>
-      <ul>
-        <li><a href="/telecharger">Télécharger</a></li>
-        <li><a href="/logiciel-facturation-tunisie">Logiciel de facturation</a></li>
-        <li><a href="/logiciel-gestion-stock-tunisie">Gestion de stock</a></li>
-        <li><a href="/logiciel-comptabilite-tunisie">Comptabilité</a></li>
-        <li><a href="/outils/calcul-retenue-a-la-source">Calcul de la retenue à la source</a></li>
-        <li><a href="/#tarifs">Tarifs</a></li>
-        <li><a href="/#equipe">L'équipe</a></li>
-        <li><a href="/#essayer">Essayer en ligne</a></li>
-        <li><a href="/mentions-legales">Mentions légales</a></li>
-      </ul>
-    </div>
   </div>
   <div class="wrap legal">
     <p>© {year} {site.publisher}. Version {release.version}. Les sociétés et chiffres montrés sur ce site sont des données d'exemple.</p>
+    <a href="/mentions-legales">Mentions légales</a>
   </div>
 </footer>
 
@@ -71,10 +77,13 @@ const year = new Date().getFullYear();
   .final .wa-dot { color: #5fd38f; }
 
   .footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 48px 24px; font-size: var(--t-sm); }
-  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
   .brand { display: grid; gap: 14px; align-content: start; }
   .brand img { width: 180px; height: auto; }
   .brand p { color: var(--muted); max-width: 36ch; }
+  .team-link { color: var(--violet-deep); font-weight: 600; text-underline-offset: 3px; }
+  .team-link:hover { color: var(--magenta); }
+  .tag { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--tint); color: var(--violet-deep); font-size: var(--t-xs); font-weight: 600; }
   .h { font: 650 var(--t-sm)/1.2 var(--display); margin-bottom: 12px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   li a, li.plain { display: inline-flex; gap: 8px; align-items: center; color: var(--ink-2); text-decoration: none; }
@@ -82,9 +91,12 @@ const year = new Date().getFullYear();
   li :global(svg) { color: var(--muted); }
   .who { color: var(--muted); }
   .hours { margin-top: 10px; color: var(--muted); font-size: var(--t-xs); }
-  .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-xs); }
+  .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-xs); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .legal a { color: var(--ink-2); text-underline-offset: 3px; }
+  .legal a:hover { color: var(--violet-deep); }
   @media (max-width: 760px) {
-    .foot-grid { grid-template-columns: minmax(0, 1fr); }
+    .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .brand, .foot-grid > div:last-child { grid-column: 1 / -1; }
     .footer { padding-bottom: 96px; }
   }
 </style>
