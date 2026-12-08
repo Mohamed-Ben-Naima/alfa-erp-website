@@ -18,11 +18,11 @@ export const site = {
 };
 
 export const release = {
-  version: '0.3.1',
-  date: '2026-11',
-  sizeLabel: '64 Mo',
+  version: '0.3.3',
+  date: '2026-12',
+  sizeLabel: '62 Mo',
   // SHA-256 of the published AlfaErp-Setup.exe, shown on /telecharger so users can check the file.
-  sha256: 'F96BF0A6F67C33BC444DE328115EF3B91E21672D28A2C322B2656806EF0801B9',
+  sha256: 'D8C0C9EEA9CD1791F5C2D925F393BF15686BAA183C77F639A7D3A29FADE6789A',
   // Installer is hosted on GitHub Releases, never committed to the repo.
   downloadUrl:
     'https://github.com/Mohamed-Ben-Naima/alfa-erp-website/releases/latest/download/AlfaErp-Setup.exe',
