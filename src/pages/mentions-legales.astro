@@ -11,7 +11,11 @@ import { site, contact } from '../config';
       <h1>Mentions légales</h1>
       <h2>Éditeur</h2>
       <p>{site.publisher}, {site.city}.<br />Contact : {contact.email && <><a href={`mailto:${contact.email}`}>{contact.email}</a>, </>}{contact.phoneDisplay} (téléphone et WhatsApp).</p>
-      <!-- TODO: add legal form, registre de commerce (RNE) number and matricule fiscal -->
+      <!-- TODO: add the legal form (SARL, SUARL, SA…) and the share capital, when known. -->
+      <p>
+        Registre national des entreprises (RNE)&nbsp;: <span class="figures">1A6R4YNAJ4ZJSV</span><br />
+        Matricule fiscal&nbsp;: <span class="figures">1100616/9, 000 P A</span>
+      </p>
       <h2>Hébergement</h2>
       <p>Site : Render Services, Inc., San Francisco, États-Unis (render.com). Fichier d'installation : GitHub, Inc. (github.com), via les « Releases » du dépôt public du site.</p>
       <h2>Données personnelles</h2>
