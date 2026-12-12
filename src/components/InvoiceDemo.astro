@@ -195,8 +195,8 @@ import Icon from './Icon.astro';
 
       entry.replaceChildren(
         row('41100000', 'Clients', t.payable, 0),
-        ...(t.withholding ? [row('432000', 'État, retenue à la source (simulation)', t.withholding, 0)] : []),
-        row('706000', 'Ventes', 0, t.net),
+        ...(t.withholding ? [row('43200000', 'État, retenue à la source (pas encore dans le logiciel)', t.withholding, 0)] : []),
+        row('70700000', 'Ventes', 0, t.net),
         ...(t.vat ? [row('43670000', 'TVA collectée', 0, t.vat)] : []),
       );
     }
