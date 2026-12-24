@@ -16,7 +16,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         "q": "Quelle garantie avez-vous ?",
-        "a": "Vous testez tout le logiciel avant de payer, sans limite de durée. Après l'achat, un défaut constaté dans le logiciel est corrigé gratuitement."
+        "a": "Vous testez tout le logiciel avant de payer. Après l'achat, un défaut constaté dans le logiciel est corrigé gratuitement."
       },
       {
         "q": "Je travaille sur Excel ou un autre logiciel. Comment démarrer avec mes données ?",
@@ -29,7 +29,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
     "items": [
       {
         "q": "Que contient la version d'essai ? Est-elle limitée ?",
-        "a": "Elle contient tout le logiciel. Au premier lancement, cliquez sur « Essayer en mode Démo » : une société d'exemple est créée avec clients, fournisseurs, articles, factures et écritures. Un bandeau rappelle que vous êtes en démo. Quand vous activez votre licence, rien n'est perdu."
+        "a": "Elle contient tout le logiciel. Au premier lancement, cliquez sur « Essayer en mode Démo » : une société d'exemple est créée avec clients, fournisseurs, articles, factures et écritures. Un bandeau rappelle que vous êtes en démo. La version actuelle ne limite pas la durée de l'essai. <strong>À partir de la prochaine version, il durera 30 jours</strong> : ensuite, vous ne pourrez plus valider de facture ni d'écriture sans licence, mais vos données resteront consultables et imprimables. Quand vous activez votre licence, rien n'est perdu."
       },
       {
         "q": "Quelle configuration faut-il ?",
@@ -54,11 +54,11 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
     "items": [
       {
         "q": "Alfa ERP respecte-t-il la fiscalité tunisienne ?",
-        "a": "Il est conçu pour : TVA à 19, 13 et 7 %, TVA sur les encaissements, le <strong>matricule fiscal de votre société</strong> sur les factures, plan comptable tunisien et dinar à trois décimales. Ces paramètres restent modifiables. Le matricule fiscal du client, lui, n'est pas encore repris sur la facture. Comme pour tout logiciel, faites valider vos réglages par votre expert-comptable."
+        "a": "Il est conçu pour : TVA à 19, 13 et 7 %, TVA sur les encaissements, le <strong>matricule fiscal de votre société</strong> sur les factures, plan comptable tunisien et dinar à trois décimales. Ces paramètres restent modifiables. Le matricule fiscal du client, lui, n'est pas encore repris sur la facture : il le sera dans la prochaine version. Comme pour tout logiciel, faites valider vos réglages par votre expert-comptable."
       },
       {
         "q": "Et le timbre fiscal et la retenue à la source ?",
-        "a": "Le timbre fiscal (1 DT) et la retenue à la source (1,5 %, à partir de 1 000 DT) sont <strong>paramétrés</strong> dans Alfa ERP, avec leur taux et leur seuil. Ils ne sont <strong>pas encore appliqués automatiquement</strong> sur la facture : la ligne de retenue n'est pas encore écrite, et le net à payer se calcule à la main. Leur calcul automatique est prévu, sans date. Les mises à jour sont gratuites."
+        "a": "Le timbre fiscal (1 DT) et la retenue à la source (1,5 %, à partir de 1 000 DT) sont <strong>paramétrés</strong> dans Alfa ERP, avec leur taux et leur seuil. Ils ne sont <strong>pas encore appliqués automatiquement</strong> sur la facture : la ligne de retenue n'est pas encore écrite, et le net à payer se calcule à la main. <strong>La prochaine version les appliquera à la validation de la facture</strong>, avec le net à payer et l'écriture comptable. Les mises à jour sont gratuites."
       },
       {
         "q": "Puis-je gérer plusieurs sociétés ?",
