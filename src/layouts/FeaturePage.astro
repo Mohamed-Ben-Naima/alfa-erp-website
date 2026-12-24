@@ -142,6 +142,8 @@ const jsonLd = [
   figcaption { font-size: var(--t-sm); color: var(--muted); }
 
   .faq { padding-top: 0; }
+  /* No gallery between them: the background changes, so the section needs its own space. */
+  .blocks + .faq { padding-top: clamp(56px, 7vw, 96px); }
   .faq-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr); gap: 32px; }
   .list { border-top: 1px solid var(--line-strong); }
   details { border-bottom: 1px solid var(--line-strong); }

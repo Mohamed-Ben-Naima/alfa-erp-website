@@ -1,0 +1,35 @@
+---
+import FeaturePage from '../layouts/FeaturePage.astro';
+// Every claim here is true of the published version: docs/wiki/Assistant-IA.md of the application.
+---
+<FeaturePage
+  path="/logiciel-comptabilite-ia-tunisie"
+  title="Logiciel de comptabilité avec IA en Tunisie | Alfa ERP"
+  description="Posez vos questions à votre comptabilité : balance, TVA, écritures, factures. L'IA lit et propose, vous validez. Un modèle local garde tout sur votre PC."
+  crumb="Assistant IA"
+  h1="Posez vos questions à votre comptabilité"
+  lead="Branchez l'IA de votre choix sur Alfa ERP. Elle lit vos chiffres et propose des écritures. Rien n'entre dans les comptes sans votre accord."
+  shots={[
+    { img: 'declaration-tva', alt: 'Déclaration de TVA dans Alfa ERP', caption: "L'assistant lit les mêmes états que vous : ici, la déclaration de TVA." },
+  ]}
+  blocks={[
+    { title: 'Des questions en français', text: "« Combien de TVA dois-je déclarer ce mois-ci ? » « Quelles écritures ont touché le compte loyer ? » L'assistant cherche dans la balance, le grand-livre, les journaux et les factures." },
+    { title: 'Il propose, vous décidez', text: "Demandez-lui de préparer l'écriture du loyer ou une facture. Sa proposition attend sur un écran à part, où vous la corrigez, l'approuvez ou la refusez." },
+    { title: 'Il ne peut pas écrire', text: "L'assistant ouvre votre dossier en lecture seule. Il ne valide rien, ne supprime rien et ne choisit pas le dossier qu'il lit." },
+    { title: 'Éteint tant que vous ne l\'allumez pas', text: "Il est livré avec le logiciel, éteint. Vous l'allumez poste par poste, dans le menu Administration, et vous l'éteignez au même endroit." },
+    { title: "L'IA que vous avez déjà", text: 'Claude Code est testé avec Alfa ERP. Claude Desktop, LM Studio, VS Code, Gemini CLI et opencode se branchent selon leur documentation. L\'écran vous donne le texte à copier.' },
+    { title: 'Vos chiffres restent chez vous, si vous le voulez', text: "Avec un modèle local comme ceux de LM Studio, rien ne quitte votre PC. Avec une IA en ligne, ce qu'elle lit part chez son fournisseur : c'est vous qui choisissez." },
+  ]}
+  faqs={[
+    { q: "L'assistant IA est-il payant ?", a: "Il est inclus dans Alfa ERP, sans supplément. L'IA que vous y branchez, elle, vient de votre propre compte chez son fournisseur, ou tourne gratuitement sur votre PC avec un modèle local." },
+    { q: 'Est-ce que ChatGPT fonctionne ?', a: "Non. ChatGPT passe par un service en ligne : il faudrait ouvrir votre dossier sur internet, et nous ne le faisons pas. Utilisez une IA installée sur votre PC, comme Claude Desktop ou LM Studio." },
+    { q: "L'IA peut-elle se tromper ?", a: "Oui, comme toute IA. C'est pour cela qu'elle ne fait que proposer : chaque écriture passe par votre approbation, et une écriture déséquilibrée ne peut pas être validée. Pour vos déclarations, gardez l'avis de votre expert-comptable." },
+    { q: 'Puis-je essayer sans acheter ?', a: "Oui. L'assistant fonctionne aussi dans la version d'essai, en lecture et en proposition." },
+  ]}
+  related={[
+    { href: '/logiciel-comptabilite-tunisie', label: 'Comptabilité' },
+    { href: '/logiciel-facturation-tunisie', label: 'Facturation' },
+    { href: '/guides/facture-electronique-tunisie', label: 'Facture électronique : qui est concerné ?' },
+    { href: '/#tarifs', label: 'Tarifs' },
+  ]}
+/>
