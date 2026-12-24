@@ -81,6 +81,13 @@ Le jour où le nouvel installeur est en ligne, en plus de `src/config.ts` :
 - `src/components/InvoiceDemo.astro` : la mention « pas encore dans le logiciel » ;
 - `src/components/HowToBuy.astro`, `Pricing.astro` et `DemoInfo.astro` : dire que l'essai dure 30 jours.
 
+## Guides et outils
+
+`src/pages/guides/facture-electronique-tunisie.astro` cite ses sources en bas de page. Quand la loi
+change, corriger ensemble le texte, les sources et la date (`updated`, `updatedLabel`). Le jour où
+Alfa ERP envoie les factures à El Fatoora, revoir aussi sa dernière question et `Roadmap.astro`.
+Les calculateurs de `src/pages/outils` partagent `src/styles/tool.css` et `src/lib/invoice.ts`.
+
 ## Protections du dépôt GitHub
 
 Dépôt public : n'y mettez jamais de capture du poste de développement (nom du PC, chemins

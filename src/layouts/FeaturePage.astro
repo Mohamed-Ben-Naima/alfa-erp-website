@@ -60,7 +60,7 @@ const jsonLd = [
           <p class="cta-note">Gratuit, sans inscription. {release.requirements}.</p>
         </div>
         <a class="hero-shot" href={`/shots/${shots[0].img}.webp`} data-zoom data-caption={shots[0].caption}>
-          <img src={`/shots/${shots[0].img}.webp`} width="1280" height="800" alt={shots[0].alt} fetchpriority="high" />
+          <img src={`/shots/${shots[0].img}.webp`} srcset={`/shots/${shots[0].img}-sm.webp 640w, /shots/${shots[0].img}.webp 1280w`} sizes="(max-width: 900px) 100vw, 600px" width="1280" height="800" alt={shots[0].alt} fetchpriority="high" />
         </a>
       </div>
     </section>
@@ -142,6 +142,8 @@ const jsonLd = [
   figcaption { font-size: var(--t-sm); color: var(--muted); }
 
   .faq { padding-top: 0; }
+  /* No gallery between them: the background changes, so the section needs its own space. */
+  .blocks + .faq { padding-top: clamp(56px, 7vw, 96px); }
   .faq-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr); gap: 32px; }
   .list { border-top: 1px solid var(--line-strong); }
   details { border-bottom: 1px solid var(--line-strong); }

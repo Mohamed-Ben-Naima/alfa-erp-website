@@ -1,0 +1,41 @@
+/* Shared by the free calculators (src/pages/outils). */
+.tool { padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 72px); }
+.tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: start; }
+.copy { display: grid; gap: 18px; }
+.crumbs { display: flex; gap: 8px; font-size: var(--t-sm); color: var(--muted); }
+.crumbs a { color: var(--violet-deep); text-decoration: none; }
+.tool h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); line-height: 1.06; letter-spacing: -0.022em; }
+.lead { font-size: var(--t-lg); color: var(--ink-2); max-width: 46ch; }
+
+.calc { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-l); padding: 24px; display: grid; gap: 16px; box-shadow: var(--shadow-window); }
+.calc fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.calc legend { font-weight: 600; font-size: var(--t-sm); margin-bottom: 8px; }
+.calc fieldset label { display: inline-flex; gap: 8px; align-items: center; font-size: var(--t-sm); cursor: pointer; }
+.calc input[type='radio'] { accent-color: var(--violet-deep); width: 18px; height: 18px; }
+.field { display: grid; gap: 6px; font-size: var(--t-sm); font-weight: 600; }
+.field input, .field select { min-height: 48px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; font: 400 var(--t-md) var(--body); background: #fff; color: var(--ink); }
+.field input { font-family: var(--figures); }
+.field input:focus, .field select:focus { outline: 2px solid var(--violet); outline-offset: 0; }
+.out { margin: 4px 0 0; display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.out div { display: flex; justify-content: space-between; gap: 12px; }
+.out dt { color: var(--ink-2); }
+.out dd { margin: 0; }
+.rs dd { color: var(--credit); }
+.pay { margin-top: 4px; padding-top: 10px; border-top: 2px solid var(--ink); font-weight: 600; font-size: var(--t-lg); }
+.pay small { font-size: var(--t-xs); color: var(--muted); }
+.note { font-size: var(--t-sm); color: var(--muted); }
+
+.explain { background: var(--surface); border-top: 1px solid var(--line); }
+.prose { max-width: 760px; display: grid; gap: 16px; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-family: var(--figures); font-size: var(--t-sm); }
+.faq { margin-top: 24px; display: grid; }
+.faq h2 { margin-bottom: 8px; }
+.faq details { border-bottom: 1px solid var(--line-strong); }
+.faq summary { cursor: pointer; padding: 14px 0; font: 600 var(--t-md)/1.4 var(--display); }
+.faq details p { padding-bottom: 14px; }
+.pitch { margin-top: 28px; padding: 24px; border-radius: var(--radius-l); background: var(--tint); display: grid; gap: 12px; }
+.pitch h2 { font-size: var(--t-lg); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
+.prose a:not(.btn) { color: var(--violet-deep); text-underline-offset: 3px; }
