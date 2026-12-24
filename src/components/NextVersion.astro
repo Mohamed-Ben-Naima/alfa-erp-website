@@ -1,0 +1,37 @@
+---
+// Written and tested in the application, not in the published installer yet.
+// Remove this section when the next version is online: README, « À la sortie de la prochaine version ».
+import { release } from '../config';
+
+const items = [
+  { title: 'Timbre fiscal et retenue à la source', text: "Appliqués à la validation de la facture, avec le net à payer et l'écriture comptable." },
+  { title: 'Identité complète sur vos documents', text: "Votre adresse, votre registre de commerce et votre RIB, avec le matricule fiscal du client." },
+  { title: 'Une facture validée ne change plus', text: "Réimprimée un an après, elle garde le nom et l'adresse du jour de sa validation." },
+  { title: 'Saisie comptable plus rapide', text: 'Vous cherchez le compte ou le tiers par son nom, directement dans la ligne.' },
+];
+---
+<section class="section next" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="next-title">Dans la prochaine version</h2>
+      <p>Ces fonctions ne sont pas encore dans la version {release.version} à télécharger. La mise à jour sera gratuite.</p>
+    </div>
+    <ul>
+      {items.map((i) => (
+        <li>
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 5vw, 64px); }
+  .next li { display: grid; gap: 6px; align-content: start; padding-top: 18px; border-top: 1px solid var(--line); }
+  .next h3 { font-size: var(--t-lg); }
+  .next li p { color: var(--ink-2); max-width: 52ch; }
+  @media (max-width: 720px) { .next ul { grid-template-columns: minmax(0, 1fr); } }
+</style>
