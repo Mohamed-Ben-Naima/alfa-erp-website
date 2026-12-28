@@ -67,7 +67,10 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(osScript).dige
             <div class="txt">
               <h3>Si Windows affiche « Windows a protégé votre ordinateur »</h3>
               <p>
-                C'est normal pour un logiciel récent que Windows ne connaît pas encore. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.
+                Le programme d'installation n'est pas encore signé, et Windows prévient donc pour un
+                logiciel qu'il ne connaît pas encore. Cliquez sur <strong>Informations complémentaires</strong>,
+                puis sur <strong>Exécuter quand même</strong> — après avoir comparé l'empreinte
+                ci-dessous, qui est la garantie que personne ne l'a modifié en route.
               </p>
             </div>
             <div class="smartscreen" aria-hidden="true">
@@ -98,9 +101,9 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(osScript).dige
                 rien avant.
               </p>
               <p>
-                <strong>Installation en réseau (plusieurs postes) :</strong> faites cette première
-                connexion sur le serveur avant de brancher les autres postes, pour que personne
-                d'autre ne puisse l'utiliser.
+                <strong>Édition Entreprise (plusieurs postes) :</strong> le fichier de cette page
+                installe l'édition Solo, sur un seul poste. L'édition réseau s'installe sur site, par
+                nous, avec la formation : <a href={whatsappLink(messages.enterprise)} target="_blank" rel="noopener">écrivez-nous</a>.
               </p>
             </div>
           </li>
