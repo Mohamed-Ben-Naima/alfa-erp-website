@@ -67,8 +67,19 @@ Les chapitres affichés sur la page sont dans `src/config.ts` (`video.chapters`)
 
 Mêmes règles que le logiciel (profil TN) : TVA calculée par ligne, arrondi au millime
 « half away from zero ». La retenue à la source (1,5 % du TTC dès 1 000 DT) est proposée sur le
-site comme simulation et dans le calculateur : le logiciel la sait calculer (domaine testé) mais
-aucun écran ne l'applique encore. Le droit de timbre n'est pas ajouté aux factures.
+site comme simulation et dans le calculateur : la version publiée (0.3.6) ne l'applique pas, ni le
+droit de timbre. La prochaine version applique les deux à la validation de la facture.
+
+## À la sortie de la prochaine version
+
+Le site décrit la version **publiée**. Ce qui est développé mais pas publié est annoncé comme tel.
+Le jour où le nouvel installeur est en ligne, en plus de `src/config.ts` :
+
+- `src/components/NextVersion.astro` : retirer la section (et son import dans `src/pages/index.astro`) ;
+- `src/lib/faqs.ts` : essai de 30 jours, matricule fiscal du client, timbre et retenue passent au présent ;
+- `src/pages/logiciel-comptabilite-tunisie.astro` : la réponse sur les taux de TVA ;
+- `src/components/InvoiceDemo.astro` : la mention « pas encore dans le logiciel » ;
+- `src/components/HowToBuy.astro`, `Pricing.astro` et `DemoInfo.astro` : dire que l'essai dure 30 jours.
 
 ## Protections du dépôt GitHub
 
