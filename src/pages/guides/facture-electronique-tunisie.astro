@@ -1,0 +1,196 @@
+---
+// Legal content: every rule here comes from the sources listed at the bottom of the page.
+// When the law changes, update the text, the sources and `updated` together.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink, messages } from '../../config';
+
+const path = '/guides/facture-electronique-tunisie';
+const base = Astro.site?.toString().replace(/\/$/, '') ?? site.url;
+const published = '2026-12-24';
+const updated = '2026-12-24';
+const updatedLabel = '24 décembre 2026';
+const title = 'Facture électronique en Tunisie : qui est concerné ?';
+const description = "El Fatoora : qui doit émettre des factures électroniques, sanctions reportées au 1er janvier 2028, étapes d'adhésion chez TTN et documents à préparer.";
+
+const cases = [
+  { who: 'Prestataires de services et professions libérales', rule: 'Obligatoire', detail: "Depuis le 1er janvier 2026, avec une mise en place progressive. Les notes d'honoraires suivent les mêmes règles que les factures." },
+  { who: "Grandes entreprises (DGE) qui facturent l'État ou une entreprise publique", rule: 'Obligatoire', detail: "L'obligation existait déjà avant 2026." },
+  { who: 'Vente de médicaments et de carburants entre professionnels', rule: 'Obligatoire', detail: 'Les détaillants en sont exclus.' },
+  { who: 'Vente de marchandises dans les autres cas', rule: 'Facultative', detail: "Elle ne figure pas dans la liste des opérations obligatoires. L'entreprise peut adhérer si elle le souhaite." },
+  { who: 'Transport ou installation liés à une vente', rule: 'Non concerné', detail: "Sauf si ce service est déclaré comme activité secondaire." },
+];
+const steps = [
+  { name: 'Déposer le dossier chez Tunisie TradeNet', text: "Le contrat d'abonnement El Fatoora signé en deux exemplaires, la fiche de renseignement, un extrait du RNE de moins de 3 mois, la carte d'identification fiscale, la CIN du premier responsable et celle de l'administrateur de la plateforme." },
+  { name: 'Obtenir un certificat de signature électronique', text: "Trois certificats existent chez TunTrust : Digigo (sur mobile), ID-Trust (sur clé USB) et le cachet Enterprise-ID, au nom de la société. Le choix dépend surtout du nombre de factures." },
+  { name: 'Passer les tests techniques', text: "Le logiciel produit la facture au format TEIF, la signe et l'envoie à El Fatoora. TTN demande aussi une adresse IP publique fixe." },
+  { name: 'Démarrer en production', text: "Une fois les tests validés, TTN remet les accès définitifs et une attestation d'adhésion." },
+  { name: "Déclarer l'adhésion aux impôts", text: "La déclaration se dépose à la Direction générale des impôts, avec l'attestation de TTN." },
+];
+const faqs = [
+  { q: 'Les sanctions sont-elles déjà appliquées ?', a: "Non. L'article 73 de la loi de finances 2027, adopté par le Parlement le 2 décembre 2026, reporte leur application au 1er janvier 2028. L'obligation, elle, reste en vigueur." },
+  { q: 'Puis-je encore émettre des factures papier ?', a: "Oui, si votre activité n'est pas concernée. Un prestataire de services qui a déposé sa demande d'adhésion peut aussi continuer en papier tant que ses démarches ne sont pas terminées. Gardez la preuve du dépôt." },
+  { q: 'Une facture en PDF envoyée par e-mail est-elle une facture électronique ?', a: "Non. Il faut une facture au format TEIF, signée électroniquement et enregistrée par Tunisie TradeNet, qui lui donne une référence unique." },
+  { q: 'Mon client peut-il déduire la TVA si ma facture est en papier ?', a: "Oui, si la facture papier respecte l'article 18 du Code de la TVA. Le client ne perd pas son droit à déduction parce que le fournisseur n'a pas suivi les règles de la facture électronique." },
+  { q: 'Alfa ERP envoie-t-il les factures à El Fatoora ?', a: "Pas encore. Écrivez-nous sur WhatsApp et nous vous prévenons dès que la fonction est disponible." },
+];
+const sources = [
+  { href: 'https://kpmg.com/tn/fr/insights/circulaires-fiscales/extension-champ-application-facture-electronique.html', label: "KPMG Tunisie, circulaire fiscale n° 2, février 2026 : extension du champ d'application de la facture électronique (article 53 de la loi de finances 2026, note commune n° 2/2026)" },
+  { href: 'https://managers.tn/2026/12/03/facturation-electronique-les-sanctions-reportees-a-janvier-2028/', label: 'Managers, 3 décembre 2026 : les sanctions reportées à janvier 2028' },
+  { href: 'https://www.ilboursa.com/marches/facturation-electronique-les-sanctions-repoussees-au-1er-janvier-2028_66283', label: 'Ilboursa, 11 décembre 2026 : les sanctions repoussées au 1er janvier 2028' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: 'fr',
+    image: `${base}/og.jpg`,
+    mainEntityOfPage: `${base}${path}`,
+    author: { '@type': 'Organization', name: site.publisher, url: base },
+    publisher: { '@type': 'Organization', name: site.publisher, logo: { '@type': 'ImageObject', url: `${base}/brand/icon-512.png` } },
+    citation: sources.map((s) => s.href),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Alfa ERP', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Facture électronique en Tunisie', item: `${base}${path}` },
+    ],
+  },
+];
+---
+<Base title={`${title} | Alfa ERP`} description={description} path={path} jsonLd={jsonLd} ogType="article">
+  <Nav />
+  <main id="contenu">
+    <article class="wrap guide">
+      <header>
+        <nav aria-label="Fil d'Ariane" class="crumbs"><a href="/">Alfa ERP</a><span aria-hidden="true">/</span><span>Guides</span></nav>
+        <h1>{title}</h1>
+        <p class="lead">
+          Les prestataires de services doivent passer à la facture électronique depuis le 1er janvier 2026.
+          Les sanctions, elles, ne s'appliqueront qu'à partir du <strong>1er janvier 2028</strong>.
+        </p>
+        <p class="meta">Mis à jour le <time datetime={updated}>{updatedLabel}</time> par {site.publisher}</p>
+      </header>
+
+      <section aria-labelledby="qui">
+        <h2 id="qui">Êtes-vous concerné ?</h2>
+        <dl class="cases">
+          {cases.map((c) => (
+            <div>
+              <dt>{c.who}</dt>
+              <dd><strong class:list={['verdict', { must: c.rule === 'Obligatoire' }]}>{c.rule}</strong><span>{c.detail}</span></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="sanctions">
+        <h2 id="sanctions">Ce que change la loi de finances 2027</h2>
+        <p>
+          L'article 73, adopté le 2 décembre 2026, repousse au 1er janvier 2028 les amendes prévues contre les
+          entreprises concernées qui restent au papier. Elles vont de 100 à 500 DT par facture, avec un
+          plafond de 50 000 DT par contrôle.
+        </p>
+        <p>
+          Le report ne supprime pas l'obligation. Si vous êtes prestataire de services, déposez votre demande
+          d'adhésion sans attendre 2028 : les démarches demandent des documents, un certificat et des tests.
+        </p>
+      </section>
+
+      <section aria-labelledby="etapes">
+        <h2 id="etapes">Adhérer à El Fatoora en 5 étapes</h2>
+        <ol class="steps">
+          {steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
+        </ol>
+      </section>
+
+      <section aria-labelledby="preparer">
+        <h2 id="preparer">Ce que vous pouvez préparer dès maintenant</h2>
+        <p>Une facture électronique porte les mêmes mentions qu'une facture papier. Vérifiez que les vôtres sont complètes :</p>
+        <ul>
+          <li>votre matricule fiscal, et celui de chaque client professionnel ;</li>
+          <li>le nom et l'adresse du client ;</li>
+          <li>la date de l'opération, la désignation et le prix hors TVA ;</li>
+          <li>le taux et le montant de la TVA.</li>
+        </ul>
+        <p>
+          Un fichier clients propre vous évitera des factures refusées le jour du passage. C'est aussi le moment de{' '}
+          <a href="/outils/calcul-tva">vérifier vos calculs de TVA</a>.
+        </p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq">
+        <h2 id="faq">Questions fréquentes</h2>
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </section>
+
+      <aside class="pitch">
+        <h2>Et avec Alfa ERP ?</h2>
+        <p>
+          L'envoi vers El Fatoora n'est pas encore disponible dans Alfa ERP. Le logiciel gère déjà vos devis,
+          vos factures et votre comptabilité en dinars, sur votre PC. Laissez-nous un message et nous vous
+          prévenons dès que l'envoi est prêt.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href={whatsappLink(messages.einvoice)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Me prévenir</a>
+          <a class="btn btn-ghost" href="/logiciel-facturation-tunisie">Voir la facturation</a>
+        </div>
+      </aside>
+
+      <footer class="sources">
+        <h2>Sources</h2>
+        <ul>{sources.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+        <p>Ce guide informe, il ne remplace pas un conseil fiscal. Pour votre cas, demandez à votre expert-comptable ou à Tunisie TradeNet.</p>
+      </footer>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .guide { max-width: 860px; padding-block: clamp(28px, 5vw, 64px) clamp(56px, 7vw, 96px); display: grid; gap: clamp(40px, 5vw, 60px); }
+  header, section, .pitch, .sources { display: grid; gap: 16px; }
+  .crumbs { display: flex; gap: 8px; font-size: var(--t-sm); color: var(--muted); }
+  .crumbs a { color: var(--violet-deep); text-decoration: none; }
+  h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem); line-height: 1.06; letter-spacing: -0.022em; font-weight: 720; }
+  .lead { font-size: var(--t-lg); color: var(--ink-2); max-width: 56ch; line-height: 1.45; }
+  .meta, .sources { font-size: var(--t-sm); color: var(--muted); }
+  section > p, section li, .pitch p { color: var(--ink-2); max-width: 70ch; }
+  section a, .sources a { color: var(--violet-deep); text-underline-offset: 3px; }
+  section > ul, .sources ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+  .cases { margin: 0; border-top: 2px solid var(--ink); }
+  .cases div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 6px 32px; padding-block: 16px; border-bottom: 1px solid var(--line-strong); }
+  .cases dt { font-weight: 600; }
+  .cases dd { margin: 0; display: grid; gap: 4px; color: var(--ink-2); }
+  .verdict { color: var(--ink); }
+  .verdict.must { color: var(--credit); }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 22px; }
+  .steps li { counter-increment: step; display: grid; gap: 4px; padding-left: 52px; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--tint); color: var(--violet-deep); font: 700 var(--t-md)/1 var(--display);
+  }
+  .steps h3 { padding-top: 4px; }
+
+  .faq { gap: 0; }
+  .faq h2 { margin-bottom: 14px; }
+  details { border-bottom: 1px solid var(--line-strong); }
+  summary { cursor: pointer; padding: 16px 0; font: 600 var(--t-md)/1.4 var(--display); }
+  details p { padding-bottom: 18px; color: var(--ink-2); max-width: 68ch; }
+
+  .pitch { padding: clamp(22px, 4vw, 32px); border-radius: var(--radius-l); background: var(--tint); }
+  .pitch h2, .sources h2 { font-size: var(--t-lg); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sources { padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .cases div { grid-template-columns: minmax(0, 1fr); } }
+</style>

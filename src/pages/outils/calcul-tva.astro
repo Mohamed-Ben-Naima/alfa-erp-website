@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../config';
+import '../../styles/tool.css';
+
+const path = '/outils/calcul-tva';
+const base = Astro.site?.toString().replace(/\/$/, '') ?? site.url;
+const faqs = [
+  { q: 'Comment passer du HT au TTC ?', a: 'Multipliez le montant HT par 1,19 pour une TVA à 19 %, par 1,13 à 13 % ou par 1,07 à 7 %.' },
+  { q: 'Comment retrouver le HT à partir du TTC ?', a: 'Divisez le montant TTC par 1,19, 1,13 ou 1,07 selon le taux. Retirer 19 % du TTC donne un résultat faux : la TVA se calcule sur le HT, pas sur le TTC.' },
+  { q: 'Quel taux appliquer à mon produit ?', a: "19 % est le taux normal. Les taux de 13 % et 7 % sont réservés à certains produits et services fixés par la loi. En cas de doute, demandez à votre expert-comptable." },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Calculateur de TVA (Tunisie)',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Tous',
+    url: `${base}${path}`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TND' },
+    publisher: { '@type': 'Organization', name: site.publisher },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Alfa ERP', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Calcul de la TVA', item: `${base}${path}` },
+    ],
+  },
+];
+---
+<Base
+  title="Calcul TVA Tunisie : HT en TTC et TTC en HT | Alfa ERP"
+  description="Calculez la TVA tunisienne à 19, 13 ou 7 % : du HT au TTC ou du TTC au HT, au millime près. Gratuit, sans inscription."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Nav />
+  <main id="contenu">
+    <section class="tool">
+      <div class="wrap tool-grid">
+        <div class="copy">
+          <nav aria-label="Fil d'Ariane" class="crumbs"><a href="/">Alfa ERP</a><span aria-hidden="true">/</span><span>Outils</span></nav>
+          <h1>Calcul de la TVA en Tunisie</h1>
+          <p class="lead">Du HT au TTC, ou du TTC au HT, à 19, 13 ou 7 %. Le résultat est arrondi au millime.</p>
+        </div>
+
+        <form class="calc" data-vat aria-label="Calculateur de TVA">
+          <fieldset>
+            <legend>Vous connaissez le montant</legend>
+            <label><input type="radio" name="basis" value="ht" checked /> Hors taxes (HT)</label>
+            <label><input type="radio" name="basis" value="ttc" /> Toutes taxes comprises (TTC)</label>
+          </fieldset>
+          <label class="field">
+            <span>Montant en DT</span>
+            <input name="amount" type="number" inputmode="decimal" min="0" step="0.001" value="100" required />
+          </label>
+          <fieldset>
+            <legend>Taux de TVA</legend>
+            <label><input type="radio" name="rate" value="19" checked /> 19 %</label>
+            <label><input type="radio" name="rate" value="13" /> 13 %</label>
+            <label><input type="radio" name="rate" value="7" /> 7 %</label>
+          </fieldset>
+          <dl class="out" aria-live="polite">
+            <div><dt>Montant HT</dt><dd class="figures" data-o="net">100,000</dd></div>
+            <div><dt>TVA</dt><dd class="figures" data-o="vat">19,000</dd></div>
+            <div class="pay"><dt>Montant TTC</dt><dd class="figures"><span data-o="gross">119,000</span> <small>DT</small></dd></div>
+          </dl>
+        </form>
+      </div>
+    </section>
+
+    <section class="section explain">
+      <div class="wrap prose">
+        <h2>La formule, avec un exemple</h2>
+        <p>Un article à 100,000 DT HT avec une TVA de 19 % :</p>
+        <ul>
+          <li>TVA : 100,000 × 19 % = 19,000 DT</li>
+          <li>TTC : 100,000 + 19,000 = 119,000 DT</li>
+          <li>Retour au HT : 119,000 ÷ 1,19 = 100,000 DT</li>
+        </ul>
+        <p>
+          Sur une facture de 1 000 DT TTC ou plus, le client peut aussi retenir une part du montant :{' '}
+          <a href="/outils/calcul-retenue-a-la-source">calculez la retenue à la source</a>.
+        </p>
+
+        <div class="faq">
+          <h2>Questions fréquentes</h2>
+          {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+
+        <aside class="pitch">
+          <h2>La TVA calculée sur chaque facture</h2>
+          <p>Alfa ERP calcule la TVA ligne par ligne, la ventile par taux et prépare votre déclaration de TVA. Essayez-le gratuitement sur votre PC.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/telecharger" data-download><Icon name="download" size={18} /> Télécharger Alfa ERP</a>
+            <a class="btn btn-ghost" href="/logiciel-comptabilite-tunisie">Voir la comptabilité</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { computeInvoice, fromGross, formatTnd } from '../../lib/invoice';
+  const form = document.querySelector<HTMLFormElement>('[data-vat]');
+  if (form) {
+    const o = (k: string) => form.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const update = () => {
+      const fd = new FormData(form);
+      const raw = parseFloat(String(fd.get('amount') ?? '0').replace(',', '.'));
+      const amount = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      const rate = Number(fd.get('rate'));
+      const t = fd.get('basis') === 'ttc' ? fromGross(amount, rate) : computeInvoice([{ quantity: 1, unitPrice: amount, vatRate: rate }], false);
+      o('net').textContent = formatTnd(t.net);
+      o('vat').textContent = formatTnd(t.vat);
+      o('gross').textContent = formatTnd(t.gross);
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+</script>

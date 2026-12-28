@@ -16,9 +16,10 @@ interface Props {
   description: string;
   path?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, path = '/', noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, path = '/', noindex = false, ogType = 'website', jsonLd = [] } = Astro.props;
 const base = Astro.site?.toString().replace(/\/$/, '') ?? site.url;
 const canonical = `${base}${path}`;
 const ogImage = `${base}/og.jpg`;
@@ -71,7 +72,7 @@ const softwareLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/icon-180.png" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="fr_TN" />
     <meta property="og:site_name" content="Alfa ERP" />
     <meta property="og:title" content={title} />

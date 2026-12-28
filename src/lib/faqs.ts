@@ -66,7 +66,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       },
       {
         "q": "Y a-t-il un assistant IA ?",
-        "a": "Oui, depuis la version 0.3.6, et il est <strong>éteint</strong> à l'installation. Vous l'allumez dans Administration, « Assistant IA », puis vous y branchez l'IA de votre choix — Claude Code, Claude Desktop, LM Studio pour un modèle local — avec la configuration que l'écran vous donne, prête à copier. L'assistant <strong>lit</strong> votre dossier et peut <strong>proposer</strong> une écriture ou une facture : rien n'entre dans les comptes sans votre approbation. Nous ne fournissons aucune clé : c'est votre compte chez ce fournisseur. Avec un modèle local, rien ne quitte le poste."
+        "a": "Oui, depuis la version 0.3.6, et il est <strong>éteint</strong> à l'installation. Vous l'allumez dans Administration, « Assistant IA », puis vous y branchez l'IA de votre choix — Claude Code, Claude Desktop, LM Studio pour un modèle local — avec la configuration que l'écran vous donne, prête à copier. L'assistant <strong>lit</strong> votre dossier et peut <strong>proposer</strong> une écriture ou une facture : rien n'entre dans les comptes sans votre approbation. Nous ne fournissons aucune clé : c'est votre compte chez ce fournisseur. Avec un modèle local, rien ne quitte le poste. <a href='/logiciel-comptabilite-ia-tunisie'>Tout sur l'assistant IA</a>."
       }
     ]
   },

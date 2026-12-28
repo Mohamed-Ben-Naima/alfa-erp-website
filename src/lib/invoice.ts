@@ -63,6 +63,15 @@ export function computeInvoice(lines: InvoiceLine[], withholding = true): Invoic
   };
 }
 
+/** The same totals from an amount that already includes VAT: the HT is what is left once the VAT is taken out. */
+export function fromGross(gross: number, vatRate: number): InvoiceTotals {
+  const g = toMillimes(gross);
+  const vat = roundHalfAwayFromZero((g * vatRate) / (100 + vatRate));
+  const total = computeInvoice([{ quantity: 1, unitPrice: fromMillimes(g), vatRate: 0 }]);
+  const net = fromMillimes(g - vat);
+  return { ...total, net, vat: fromMillimes(vat), vatByRate: [{ rate: vatRate, base: net, amount: fromMillimes(vat) }] };
+}
+
 /** French Tunisian format: 1 234,567 (narrow no-break space for thousands). */
 export function formatTnd(value: number): string {
   const neg = value < 0;
